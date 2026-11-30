@@ -96,7 +96,7 @@ son ampliaciones.
 | ID | Tarea | Destino | Estado | Inicio | Fin | Commit | Resultado / Notas |
 |---|---|---|---|---|---|---|---|
 | F6.1 | Figuras y tablas del artículo generadas desde `paper/scripts/` | A | 🔄 En proceso | 2026-11-15 | | | |
-| F6.2 | Borrador del artículo (`paper/manuscript_outline.md`) y envío a *Digital Discovery* | A | ⬜ Pendiente | | | | |
+| F6.2 | Borrador del artículo (`paper/manuscript_outline.md`) y envío a *Digital Discovery* | A | 🔄 En proceso | 2026-11-30 | | | |
 | F6.3 | Archivo en Zenodo (código y datos derivados redistribuibles) y declaración de uso de IA | A+T | ⬜ Pendiente | | | | |
 | F6.4 | Capítulos de la tesis (`thesis/chapter_outline.md`) | T | ⬜ Pendiente | | | | |
 
