@@ -24,6 +24,12 @@ proyecto: baseline, scheme, seed, fold, composition, label, score), escrita de f
     .venv/bin/python -I scripts/h3_train.py --repo <repo de Gu> --shim <shim> \
         --package <paquete> --out <salida> --criterion A [--seeds 0 1] [--schemes random] \
         [--max-folds N] [--device auto] [--threads 4]
+
+Corre siempre en modo determinista (`torch.use_deterministic_algorithms`): en un mismo equipo,
+repetir un fold da puntuaciones idénticas. Entre dispositivos distintos (CPU, otra GPU) las
+puntuaciones difieren en el orden de 1e-2, así que cada criterio se corre entero en un solo
+equipo. Con varios procesos en paralelo, cada uno usa su propio `--out`: la caché de grafos
+y el nombre del log no están protegidos frente a escrituras simultáneas.
 """
 
 # Entorno aislado (no forma parte del paquete del proyecto): reutiliza el código de Gu tal
@@ -80,11 +86,18 @@ def main() -> None:
     repo, pkg = args.repo.resolve(), args.package.resolve()
     sys.path.insert(0, str(args.shim.resolve()))
     sys.path.insert(0, str(repo))
+    # Modo determinista (bitácora del 2026-11-30): sin él, en GPU el mismo fold con las mismas
+    # semillas cambia hasta 0,027 entre corridas (sumas atómicas de scatter_reduce). cuBLAS
+    # necesita esta variable antes de inicializar CUDA; la velocidad medida no cambia.
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     import torch
     from gcnn.data import CIFData, Parallel_Collate_Pool, get_loader
     from gcnn.model import GCNN
     from sklearn import metrics
 
+    # Falla si alguna operación no tiene versión determinista.
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
     torch.set_num_threads(args.threads)
     device = (
         ("cuda" if torch.cuda.is_available() else "cpu") if args.device == "auto" else args.device
@@ -115,7 +128,16 @@ def main() -> None:
     )
     if args.max_folds is not None:
         tasks = tasks[: args.max_folds]
-    log = {"criterion": args.criterion, "device": device, "n_tasks": len(tasks), "bags": []}
+    # El log registra el equipo exacto: las puntuaciones dependen del dispositivo.
+    log = {
+        "criterion": args.criterion,
+        "device": device,
+        "device_name": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
+        "torch": torch.__version__,
+        "deterministic": torch.are_deterministic_algorithms_enabled(),
+        "n_tasks": len(tasks),
+        "bags": [],
+    }
     for seed, scheme, fold in tasks:
         part = out_dir / "parts" / f"seed_{seed}_{scheme}_{fold:03d}.csv"
         if part.exists():  # reanudable
