@@ -1,7 +1,7 @@
 <!--
 Borrador del artículo (F6.2): sección de Métodos, en inglés. Fuentes: docs/preregistro.md
 (fijado antes de entrenar) e informes de results/ (F1–F4). Citas con claves de
-paper/references.bib ([@clave]); las marcadas con «TODO-ref» aún no están en el .bib.
+paper/references.bib ([@clave]); todas están en el .bib desde el 2026-12-01.
 Cifras sin redondeo libre: cada una sale de un informe o de un summary.csv versionado.
 -->
 
@@ -15,7 +15,7 @@ Section 2.9.
 
 ## 2.1 Data and labels
 
-**Source.** We queried the Materials Project (MP) [TODO-ref: jain2013materials] database
+**Source.** We queried the Materials Project (MP) [@jain2013materials] database
 version 2026.09.28 for all ordered, stoichiometric ABO₃ oxides (anonymous formula ABC₃ with O
 on the 3-fold site), excluding deprecated entries and GNoME-only candidates, which yielded
 2,563 entries. Thermodynamic quantities were taken from a single functional (GGA/GGA+U, via
@@ -24,7 +24,7 @@ query parameters and SHA-256 hashes of every raw file are recorded in `data/MANI
 
 **Perovskite identification by connectivity.** An entry is classified as a perovskite if its
 BO₆ octahedra share only corners, every bridging O links exactly two B cations, the minimum
-B–O–B angle is ≥ 135°, and the A site has a CrystalNN [TODO-ref: pan2021crystalnn]
+B–O–B angle is ≥ 135°, and the A site has a CrystalNN [@pan2021crystalnn; @ong2013pymatgen]
 coordination number of 8–12 (for lone-pair A cations — Bi, Pb, Sn, Sb, Tl, Hg — at least 8 O
 within 3.3 Å suffices). Polyanionic compounds are excluded and hexagonal 2H/4H/6H polytypes are
 classified separately. Of 2,563 entries, 1,244 were perovskites (329 experimental), 255
@@ -56,10 +56,10 @@ through a guarded loader, and a static test forbids any training module from ref
 
 ## 2.2 Features
 
-**`pre_dft`** (composition only): the full MAGPIE set [TODO-ref: ward2016magpie] (elemental
+**`pre_dft`** (composition only): the full MAGPIE set [@ward2016magpie] (elemental
 property statistics, stoichiometry, valence-orbital and ionic features) plus the Goldschmidt
 tolerance factor t and the octahedral factor μ, computed with the oxidation-state assignment
-and Shannon radii of Bartel et al. [@bartel2019tolerance]. The tolerance factor τ of the same
+and Shannon radii [@shannon1976radii] of Bartel et al. [@bartel2019tolerance]. The tolerance factor τ of the same
 work is **not** included in the main family, because τ was fitted on a table that contains 152
 of our 193 positives; it is added in a sensitivity analysis. t and μ are undefined for 287 U
 (and no P) that admit no charge-balanced assignment; they are median-imputed with a missing-value
@@ -90,7 +90,7 @@ composition is the mean predicted probability over bags. The base learner — ra
 trees) or gradient boosting (50 trees, learning rate 0.1) — and its hyperparameters are chosen
 in the inner loop (Section 2.5) from a fixed budget of 15 configurations per seed, sampled
 without replacement from a joint grid. All preprocessing (median imputation with indicators,
-removal of constant columns) is fitted inside a scikit-learn `Pipeline` on the training fold
+removal of constant columns) is fitted inside a scikit-learn [@pedregosa2011sklearn] `Pipeline` on the training fold
 only. With 20 bags the ranking of scores matches that of 100 bags (Spearman 0.996–0.998).
 
 **Class prior.** The prior π is estimated with Elkan–Noto [@elkan2008learning] and TIcE
@@ -160,7 +160,7 @@ are `loeo_A`, `loeo_B`, `family` and `cluster`; both margins are δ₁ = δ₂ =
 
 - **H1 (partition effect).** ΔTPR_g = mean_c[h_random(c) − h_g(c)] for the PU `pre_dft`
   model. A scheme meets the criterion if its two-sided bootstrap p-value, Holm-adjusted over the
-  four schemes [TODO-ref: holm1979], is < 0.05 **and** ΔTPR_g ≥ δ₁. H1 holds globally if all
+  four schemes [@holm1979simple], is < 0.05 **and** ΔTPR_g ≥ δ₁. H1 holds globally if all
   four schemes meet it (intersection–union).
 - **H2 (non-inferiority to τ).** Δ_g = mean_c[h_PU,g(c) − h_τ,g(c)] at τ's own P(ŷ = 1), over
   positives with τ defined. Non-inferiority in a scheme if the one-sided p-value of
@@ -199,8 +199,7 @@ methods, formability check, H2 without Bartel's compounds, S1 without PCA) are p
 analyses above.
 
 **Interpretability.** For the final PU `pre_dft` model of each seed (trained on the whole train
-pool with the same protocol), we computed exact path-dependent TreeSHAP [TODO-ref:
-lundberg2020trees] on the raw output of each bag and averaged over bags, checking additivity
+pool with the same protocol), we computed exact path-dependent TreeSHAP [@lundberg2020trees] on the raw output of each bag and averaged over bags, checking additivity
 (base value + Σ SHAP reproduces the averaged output to < 3 × 10⁻¹⁵). Importances are reported
 per feature and per group (the six statistics of a MAGPIE elemental property together; t, μ and
 the missing-value indicator separately), with stability across seeds measured by Spearman
@@ -232,8 +231,6 @@ removes structural provenance.
   for gradient-boosting bags.
 
 <!--
-TODO-ref (añadir a references.bib y verificar): jain2013materials (Materials Project),
-pan2021crystalnn (CrystalNN), ward2016magpie (MAGPIE), holm1979 (Holm), lundberg2020trees
-(TreeSHAP), pedregosa2011sklearn (scikit-learn), ong2013pymatgen (pymatgen), shannon1976
-(radios iónicos). Mencionar también Clopper–Pearson.
+Referencias añadidas a paper/references.bib el 2026-12-01 (Crossref; Holm y scikit-learn sin DOI,
+volumen y páginas por confirmar). Clopper–Pearson se cita como método estándar, sin referencia.
 -->
