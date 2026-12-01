@@ -1,0 +1,203 @@
+{
+ "experiment": "f3_5_h3_graph",
+ "description": "H3 (criterio A, confirmatorio) y S3 (prototipos cúbicos, exploratorio): GCNN de Gu et al. (2022) desde cero con bagging PU de 20 bolsas en los folds congelados (preregistro §8, §10b y §12).",
+ "timestamp_utc_start": "2026-11-30T22:23:06Z",
+ "timestamp_utc_end": "2026-12-01T03:59:17Z",
+ "wall_time_h": 5.6,
+ "git_base_commit": "11d2149c",
+ "code_note": "h3_train.py con el modo determinista de la bitácora del 2026-11-30 (cambio sin commit al correr; su SHA-256 es el de abajo).",
+ "script_sha256": {
+  "isolated/gu2022/scripts/h3_train.py": "b95a2ddd22a29feca2c1e2f57830443d09efcf2f4ecdec10a4bb09ac6129980f",
+  "isolated/gu2022/shim/torch_scatter/__init__.py": "b210d34747571afbe8b3261c4f24968368e811c0fd982c1d1220b88484b36212"
+ },
+ "inputs_sha256": {
+  "data/interim/h3/folds.csv": "aac414b3d3b6fe730f64436e4b4aebe943bcfe77832726e53cc05f1d76954410",
+  "data/interim/h3/seeds.json": "5d5681f5c94e5f18be42e85066f704b784567a269617a75204082d732324bb8b",
+  "data/interim/h3/A/id_prop.csv": "f0934f5a83bcff5fac3767cb3f9d4ffbc37ad01284ffe4d5745638caeb699c93",
+  "data/interim/h3/S3/id_prop.csv": "3c138ee82be552219f7bc9dcc92942635fd59698c3f88f3c69daac50ea1ff69c"
+ },
+ "machine": {
+  "host": "utp (SSH del grupo)",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "driver": "580.178.04",
+  "cpu_cores": 32
+ },
+ "environment": {
+  "python": "3.12.3",
+  "torch": "2.15.0+cu132",
+  "cuda_runtime": "13.2",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.9.1",
+  "pymatgen": "2026.10.24",
+  "deterministic_algorithms": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+ },
+ "execution": {
+  "parallel_processes": 8,
+  "threads_per_process": 2,
+  "jobs": "criterio × semilla (20), cada uno con su --out",
+  "device": "cuda"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "schemes": [
+  "random",
+  "loeo_A",
+  "loeo_B",
+  "family",
+  "cluster"
+ ],
+ "counts": {
+  "A_folds": 941,
+  "S3_folds": 990,
+  "rows_per_seed": 8520,
+  "A_compositions": 780,
+  "S3_compositions": 924,
+  "A_skipped_folds": "folds sin ninguna estructura A en test: loeo_A 22, 37, 52 y 66 en todas las semillas y cluster 2 en todas salvo la semilla 2"
+ },
+ "verification": "partes completas; composiciones de test = folds congelados ∩ estructuras; etiquetas = id_prop.csv; puntuaciones en [0, 1]; 20 bolsas por fold; todos los logs con RTX 4090, torch 2.15.0+cu132 y modo determinista",
+ "raw_sha256": {
+  "seed_0.csv": "26610a6f80387afe66fb8945b980b2a8a97951409e49167664876432667aafbb",
+  "seed_1.csv": "662a3e4241a1e4b5903779d2e9eaabd8a2c08197dfefceb530bca76cb3ee40c6",
+  "seed_2.csv": "ce482a8a1cab684fd996c65d5034fea194fb3bc1b3417948c7f63d8b6e14b740",
+  "seed_3.csv": "7f1a77d208a07df42de00fbfcc64cae8458e23802f37b88a7a9297cb383e4478",
+  "seed_4.csv": "7871d07181af8f7ba3a40d6709e520530e8de16a81207a4d908441b020f9714e",
+  "seed_5.csv": "c39da2a449068ad239da102cfe78d5cc07dcbaa5ecc9aa8e3c3c0f87c0ae1fd4",
+  "seed_6.csv": "762da69c413ca85884532e017c76fdfa0fc955c757619a0e3042ed8bc1bbeb3a",
+  "seed_7.csv": "53bca5042e7a6bab7923d37360b55b47c1d6ff7a3a65bcc5b03af76f0a3930ad",
+  "seed_8.csv": "169d25673a65342422846d14c91b8e83455bcd0a7a5f3622bc43fd00797f646d",
+  "seed_9.csv": "66d1a139255f3682bd1b1aac3ebc27bddfca4381b45badf1ec4f34887e05272b"
+ },
+ "per_job": {
+  "A_seed_0": {
+   "folds": 94,
+   "bags": 1880,
+   "val_auc_min": 0.7424,
+   "val_auc_median": 0.9584
+  },
+  "A_seed_1": {
+   "folds": 94,
+   "bags": 1880,
+   "val_auc_min": 0.7729,
+   "val_auc_median": 0.9584
+  },
+  "A_seed_2": {
+   "folds": 95,
+   "bags": 1900,
+   "val_auc_min": 0.7383,
+   "val_auc_median": 0.9599
+  },
+  "A_seed_3": {
+   "folds": 94,
+   "bags": 1880,
+   "val_auc_min": 0.7969,
+   "val_auc_median": 0.9584
+  },
+  "A_seed_4": {
+   "folds": 94,
+   "bags": 1880,
+   "val_auc_min": 0.784,
+   "val_auc_median": 0.9568
+  },
+  "A_seed_5": {
+   "folds": 94,
+   "bags": 1880,
+   "val_auc_min": 0.7729,
+   "val_auc_median": 0.9568
+  },
+  "A_seed_6": {
+   "folds": 94,
+   "bags": 1880,
+   "val_auc_min": 0.7562,
+   "val_auc_median": 0.9568
+  },
+  "A_seed_7": {
+   "folds": 94,
+   "bags": 1880,
+   "val_auc_min": 0.7729,
+   "val_auc_median": 0.9584
+  },
+  "A_seed_8": {
+   "folds": 94,
+   "bags": 1880,
+   "val_auc_min": 0.7756,
+   "val_auc_median": 0.9557
+  },
+  "A_seed_9": {
+   "folds": 94,
+   "bags": 1880,
+   "val_auc_min": 0.6939,
+   "val_auc_median": 0.9568
+  },
+  "S3_seed_0": {
+   "folds": 99,
+   "bags": 1980,
+   "val_auc_min": 0.6343,
+   "val_auc_median": 0.8947
+  },
+  "S3_seed_1": {
+   "folds": 99,
+   "bags": 1980,
+   "val_auc_min": 0.651,
+   "val_auc_median": 0.8906
+  },
+  "S3_seed_2": {
+   "folds": 99,
+   "bags": 1980,
+   "val_auc_min": 0.6094,
+   "val_auc_median": 0.8906
+  },
+  "S3_seed_3": {
+   "folds": 99,
+   "bags": 1980,
+   "val_auc_min": 0.6512,
+   "val_auc_median": 0.8927
+  },
+  "S3_seed_4": {
+   "folds": 99,
+   "bags": 1980,
+   "val_auc_min": 0.6039,
+   "val_auc_median": 0.892
+  },
+  "S3_seed_5": {
+   "folds": 99,
+   "bags": 1980,
+   "val_auc_min": 0.6177,
+   "val_auc_median": 0.892
+  },
+  "S3_seed_6": {
+   "folds": 99,
+   "bags": 1980,
+   "val_auc_min": 0.6389,
+   "val_auc_median": 0.892
+  },
+  "S3_seed_7": {
+   "folds": 99,
+   "bags": 1980,
+   "val_auc_min": 0.5714,
+   "val_auc_median": 0.892
+  },
+  "S3_seed_8": {
+   "folds": 99,
+   "bags": 1980,
+   "val_auc_min": 0.4688,
+   "val_auc_median": 0.892
+  },
+  "S3_seed_9": {
+   "folds": 99,
+   "bags": 1980,
+   "val_auc_min": 0.5873,
+   "val_auc_median": 0.892
+  }
+ }
+}
