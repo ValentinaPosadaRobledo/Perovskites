@@ -47,3 +47,12 @@ nadeau_bengio:
     - tau_bartel                  # τ < 4,18 (τ definido)
     - t_window_bartel             # ventana de t de Bartel (t definido)
     - charge_balance_icsd         # balance de carga con estados de ICSD
+
+# H3 (§8) y S3 (§10b): grafo de Gu et al. desde cero frente al PU pre_dft, a la P(ŷ=1) del PU
+# en cada fold, en las composiciones que el grafo puntúa. Corrida del grafo: la más reciente de
+# results/f3_5_gu/h3/ (sus raw/ se verifican contra los SHA-256 de su run_metadata.json).
+h3:
+  graph_runs_dir: results/f3_5_gu/h3
+  graph_models: {A: graph_A, S3: graph_S3}   # A confirmatorio; S3 exploratorio (sin decisión)
+  symmetry_model: symmetry_model             # control de procedencia (F2.4)
+  provenance_ratio: 0.5                      # regla preregistrada: ventaja de la simetría ≥ 50 % de la del grafo en random

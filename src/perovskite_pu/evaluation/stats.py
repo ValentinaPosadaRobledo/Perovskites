@@ -30,7 +30,8 @@ from perovskite_pu.evaluation.metrics import hit_probability_at_ppr
 CONFIRMATORY_SCHEMES = ("loeo_A", "loeo_B", "family", "cluster")
 # Hipótesis e índices fijos para derivar el flujo aleatorio de cada bootstrap (ver
 # `bootstrap_rng`): cambiar el orden cambiaría los números, así que no se reordenan.
-HYPOTHESES = ("H1", "H2", "H2_sensitivity", "H3", "H3_symmetry")
+# "H3_S3" se añadió al final (2026-12-05) para no cambiar los flujos de las anteriores.
+HYPOTHESES = ("H1", "H2", "H2_sensitivity", "H3", "H3_symmetry", "H3_S3")
 BOOTSTRAP_SCHEMES = ("random", "group_system", "loeo_A", "loeo_B", "family", "cluster", "temporal")
 
 
@@ -141,6 +142,35 @@ def fold_tpr_at_ppr_diffs(
     if not rows:
         raise ValueError(f"Sin folds comparables en {scheme}.")
     return pd.DataFrame(rows)
+
+
+def advantage_hits(raw_model: pd.DataFrame, raw_ref: pd.DataFrame, scheme: str) -> pd.Series:
+    """Ventaja por positivo del modelo sobre la referencia a la P(ŷ = 1) de esta (§7.2).
+
+    h_model(c) − h_ref(c), con el modelo umbralizado fold a fold a la tasa de predicción
+    positiva de la referencia (:func:`matched_ppr_hits`). La referencia debe estar restringida a
+    las composiciones que el modelo puntúa.
+    """
+    m = matched_ppr_hits(raw_model, raw_ref, scheme)
+    return (m["h_model"] - m["h_ref"]).rename("advantage")
+
+
+def h3_contrast(
+    raw_graph: pd.DataFrame, raw_comp: pd.DataFrame, scheme: str, reference: str = "random"
+) -> pd.Series:
+    """D(c) de H3 (§8): [h_graf,ref(c) − h_comp,ref(c)] − [h_graf,g(c) − h_comp,g(c)].
+
+    Las dos ventajas se miden a la P(ŷ = 1) del modelo composicional en cada fold. D > 0 indica
+    que la ventaja del grafo se reduce al pasar de `reference` al esquema `scheme`.
+
+    Raises:
+        ValueError: si las positivas evaluadas no coinciden entre los dos esquemas.
+    """
+    a_ref = advantage_hits(raw_graph, raw_comp, reference)
+    a_g = advantage_hits(raw_graph, raw_comp, scheme)
+    if set(a_ref.index) != set(a_g.index):
+        raise ValueError(f"Positivas distintas en {reference} y {scheme}.")
+    return (a_ref - a_g.reindex(a_ref.index)).rename("d")
 
 
 def _check_once_per_seed(d: pd.DataFrame, what: str) -> None:

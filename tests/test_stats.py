@@ -12,12 +12,14 @@ import pytest
 from perovskite_pu.evaluation.metrics import expected_hits_at_ppr, hit_probability_at_ppr
 from perovskite_pu.evaluation.stats import (
     BootstrapResult,
+    advantage_hits,
     bootstrap_rng,
     bootstrap_units,
     composition_hits,
     fold_tpr_at_ppr_diffs,
     h1_decision,
     h2_decision,
+    h3_contrast,
     h3_decision,
     hierarchical_bootstrap,
     hierarchical_bootstrap_distribution,
@@ -355,3 +357,49 @@ def test_h3_decision():
     """H3: D > 0 y p de Holm < α."""
     t = h3_decision({"family": _res(0.05, 0.001), "cluster": _res(-0.02, 0.001)})
     assert t.loc["family", "criterion"] and not t.loc["cluster", "criterion"]
+
+
+# ---------------------------------------------------------------------------
+# H3: ventaja del grafo a la P(ŷ = 1) del modelo composicional y contraste D(c)
+# ---------------------------------------------------------------------------
+
+
+def _h3_raw(model: str, scores: dict[str, dict[str, float]], preds=None) -> pd.DataFrame:
+    """Tabla con formato raw/: un fold por esquema, dos semillas iguales; P1, P2 positivas."""
+    rows = []
+    for seed in (0, 1):
+        for scheme, by_comp in scores.items():
+            for comp, sc in by_comp.items():
+                rows.append({"baseline": model, "scheme": scheme, "seed": seed, "fold": 0,
+                             "composition": comp, "label": int(comp.startswith("P")),
+                             "score": sc,
+                             "pred": (preds or {}).get(scheme, {}).get(comp, 0)})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
+def test_h3_contrast_known_values():
+    """El PU acierta P1 (P(ŷ=1) = 1/4); el grafo acierta P2 en random y nada en loeo_A."""
+    comps = ["P1", "P2", "U1", "U2"]
+    pu_scores = {
+        s: dict(zip(comps, [0.9, 0.1, 0.2, 0.3], strict=True)) for s in ("random", "loeo_A")
+    }
+    pu_pred = {s: {"P1": 1} for s in ("random", "loeo_A")}
+    pu = _h3_raw("pu", pu_scores, pu_pred)
+    graph = _h3_raw("graph", {"random": {"P1": 0.1, "P2": 0.9, "U1": 0.2, "U2": 0.3},
+                              "loeo_A": {"P1": 0.1, "P2": 0.2, "U1": 0.9, "U2": 0.3}})  # fmt: skip
+    adv = advantage_hits(graph, pu, "random")
+    assert adv["P1"] == -1.0 and adv["P2"] == 1.0
+    d = h3_contrast(graph, pu, "loeo_A")
+    # P1: (−1) − (−1) = 0; P2: (+1) − 0 = +1. La ventaja del grafo se reduce en promedio 0,5.
+    assert d["P1"] == 0.0 and d["P2"] == 1.0 and d.mean() == pytest.approx(0.5)
+
+
+def test_h3_contrast_rejects_different_positives():
+    """Si una positiva falta en un esquema, el contraste pareado no es válido."""
+    pu = _h3_raw("pu", {"random": {"P1": 0.9, "U1": 0.1}, "loeo_A": {"P1": 0.9, "U1": 0.1}},
+                 {"random": {"P1": 1}, "loeo_A": {"P1": 1}})  # fmt: skip
+    graph = _h3_raw("graph", {"random": {"P1": 0.5, "U1": 0.1}, "loeo_A": {"P1": 0.5, "U1": 0.1}})
+    pu2 = pd.concat([pu, _h3_raw("pu", {"random": {"P2": 0.8}}, {"random": {"P2": 1}})])
+    graph2 = pd.concat([graph, _h3_raw("graph", {"random": {"P2": 0.8}})])
+    with pytest.raises(ValueError, match="Positivas distintas"):
+        h3_contrast(graph2, pu2, "loeo_A")
