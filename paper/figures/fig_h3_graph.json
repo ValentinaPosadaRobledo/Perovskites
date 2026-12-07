@@ -1,0 +1,23 @@
+{
+  "commit": "4591e0609d8973ec6b5ac2b33bb94441bf73d413",
+  "dirty": false,
+  "inputs": [
+    {
+      "path": "results/f4_2_stats/h3_descriptive.csv",
+      "sha256": "8f82e551117cbfde3a2cf36e9f8cef1c670a6aa36dd7c45b66207f3885791474"
+    },
+    {
+      "path": "results/f4_2_stats/h3.csv",
+      "sha256": "6136e3b5186f53640c040626c05e8de99404e774211cca8babae28f145254613"
+    },
+    {
+      "path": "results/f4_2_stats/h3_symmetry.csv",
+      "sha256": "683240d72b7eb1a77e1b2eb95f31d00e98548a6f101b29a2e9084612a744cd96"
+    },
+    {
+      "path": "results/f4_2_stats/h3_s3.csv",
+      "sha256": "35e9c3cbd54d041d1c5d63182ef2a8a8e7b2044f7233630abeb3c32cb26f9b9f"
+    }
+  ],
+  "note": "Ventajas y D a la P(ŷ=1) del PU; medias de 10 semillas; IC por bootstrap jerárquico (B = 10 000)."
+}
