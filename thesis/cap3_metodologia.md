@@ -1,8 +1,8 @@
 <!--
 Tesis de maestría — Capítulo 3 (borrador, F6.4): Metodología. Versión en español y ampliada de
 paper/manuscript/02_methods.md. Fuentes: docs/preregistro.md, configs/, informes de results/ F1–F5.
-Citas con claves de paper/references.bib. La parte del modelo de grafos (H3) se completa al
-terminar el entrenamiento en GPU.
+Citas con claves de paper/references.bib. El modelo de grafos (H3) se completó el 2026-12-07,
+con la corrida en GPU del grupo.
 -->
 
 # Capítulo 3. Metodología
@@ -156,14 +156,40 @@ con el entrenamiento de cada fold.
 **Prior de clase.** Se estima con Elkan–Noto [@elkan2008learning] y TIcE [@bekker2018tice], con
 variantes como sensibilidad. Es descriptiva: ninguna métrica la necesita.
 
-**Modelo de grafos (H3).** *[A completar con los resultados del entrenamiento en GPU.]* Se
-reevalúa el modelo de Gu et al. [@gu2022perovskite] en un entorno aislado. Primero se reprodujo su
-inferencia con sus pesos publicados (puntuaciones idénticas hasta 10⁻⁶; TPR del ensamble 0,957) y
-se midió el efecto de deduplicar su partición por composición (S2: ΔTPR = +0,004 [−0,001,
-+0,010]). Para H3 se entrena la misma arquitectura desde cero, con bagging PU en nuestros folds,
-con dos criterios de estructura: (A) la entrada perovskita de menor energía de cada composición
-(confirmatorio) y (S3) un prototipo cúbico ideal para todas (exploratorio), que elimina la
-procedencia.
+**Modelo de grafos (H3).** Se reevalúa el modelo de grafos de Gu et al. [@gu2022perovskite] en un
+entorno aislado, con su propio código. Primero se reprodujo su inferencia con sus pesos publicados
+(puntuaciones idénticas hasta 10⁻⁶; TPR del ensamble 0,957 en su partición) y se midió el efecto de
+deduplicar su partición aleatoria por composición (S2: ΔTPR = +0,004 [−0,001, +0,010]); la fuga
+entre polimorfos no explica su resultado.
+
+Para H3 se fijó el protocolo antes de entrenar ningún grafo sobre el train pool (decisiones de la
+autora del 20 de noviembre de 2026):
+
+- **Arquitectura e hiperparámetros de Gu et al.:** red de convolución sobre grafos cristalinos con
+  64 variables por átomo y una convolución, grafos construidos con su código (radio de vecinos de
+  7 Å), Adam con tasa de aprendizaje 10⁻³, lote de 512, 50 épocas y la época con mejor ROC-AUC de
+  validación.
+- **Entrenamiento desde cero**, sin sus pesos preentrenados con datos de Materials Project, para que
+  el grafo no aporte información de DFT a una comparación con un modelo solo composicional.
+- **Bagging PU con 20 bolsas**, como el modelo composicional: todas las positivas del entrenamiento
+  y el mismo número de no etiquetadas con reemplazo; el 10 % de cada clase de cada bolsa se aparta
+  para validación. La puntuación es la media de las bolsas.
+- **Sin bucle interno:** H3 compara a la P(ŷ = 1) del modelo composicional en cada fold, así que
+  solo hacen falta las puntuaciones de prueba.
+- **Dos criterios de estructura.** (A, confirmatorio) la entrada perovskita de menor energía de cada
+  composición, la misma de `post_dft` y de la línea base de solo simetría: 780 composiciones (193 P,
+  587 U); 49 de los 990 folds no tienen ninguna en prueba y se omiten. (S3, exploratorio) un
+  prototipo cúbico ideal Pm-3m para las 924 composiciones, con a = 2 (r_B + 1,40 Å) a partir del
+  radio de Shannon de B que usa t; donde t no está definido (343 composiciones, 342 U), a es la
+  mediana del train pool (4,08 Å). S3 elimina la procedencia: todas las composiciones reciben una
+  geometría igual de idealizada.
+- **Ejecución:** una NVIDIA RTX 4090 del grupo, PyTorch 2.15.0 en modo determinista, 10 semillas,
+  941 folds para A y 990 para S3, en 5,6 h. Sin el modo determinista, dos corridas del mismo fold
+  diferían hasta 0,027 en la puntuación; con él son idénticas. Entre equipos, las puntuaciones
+  difieren hasta 0,006 (dos GPU) y 0,024 (GPU frente a CPU), por lo que el dispositivo se registra
+  con la corrida.
+
+El contraste estadístico de H3 y el control de procedencia se describen en la Sección 3.8.
 
 ## 3.6 Esquemas de partición
 
@@ -224,6 +250,15 @@ diferencias son pareadas por composición. Márgenes: δ₁ = δ₂ = 0,05 en TP
 | H1 | ΔTPR_g = media[h_random − h_g] del PU `pre_dft` | p bilateral con Holm < 0,05 **y** ΔTPR_g ≥ δ₁ | Los 4 esquemas (intersección–unión) |
 | H2 | Δ_g = media[h_PU − h_τ] a la P(ŷ = 1) de τ | p unilateral de H₀: Δ_g ≤ −δ₂, con Holm, < 0,025 | Los 4 esquemas |
 | H3 | D_g = [ventaja del grafo en `random`] − [en g] | IC 95 % > 0, con Holm | Los 4 esquemas |
+
+**H3 y control de procedencia.** Para cada positiva c, D(c) = [h_grafo,random(c) − h_PU,random(c)]
+− [h_grafo,g(c) − h_PU,g(c)], con el grafo umbralizado a la P(ŷ = 1) del modelo composicional en
+cada fold y este restringido a las mismas composiciones. D > 0 indica que la ventaja del grafo se
+reduce al extrapolar. El mismo contraste se calcula para la línea base de solo simetría, y la regla
+preregistrada dice que, si en `random` esa línea base alcanza al menos el 50 % de la ventaja del
+grafo sobre el modelo composicional, la ventaja del grafo se interpreta como posiblemente debida a
+la procedencia de la estructura. S3 se informa con el mismo contraste e intervalos, sin decisión ni
+corrección de Holm.
 
 **Bootstrap jerárquico.** B = 10 000 remuestreos e intervalos por percentiles. Primer nivel: las
 unidades químicas (el elemento A en `loeo_A`, el elemento B en los demás, estratificado por familia

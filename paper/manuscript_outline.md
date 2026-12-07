@@ -88,7 +88,13 @@ Cada figura y tabla se genera con un script de `paper/scripts/` a partir de `res
 - **(c) Grafos frente a composicional y control por simetría (H3).** — F3.5, F2.4, F4.2
   - Línea base de solo simetría ≈ solo E_hull en `random` (TPR 0,896 y 0,895 con
     P(ŷ=1|U) 0,126 y 0,154): la procedencia de la estructura basta para separar P de U.
-  - Reproducción de Gu et al.: inferencia exacta con sus pesos (1e-6); S2 en curso.
+  - Reproducción de Gu et al.: inferencia exacta con sus pesos (1e-6); S2: ΔTPR +0,004.
+  - **Confirmatorio (F4.2, criterio A):** H3 no se sostiene en ningún esquema (0 de 4). Ventaja del
+    grafo sobre el PU a su P(ŷ=1): +0,040 en `random`, +0,054 en `family`, +0,065 en `cluster`;
+    D = +0,035, +0,059, −0,014 y −0,025. La regla de procedencia no se activa (simetría −0,003 en
+    `random`), pero la simetría gana al extrapolar (+0,030 y +0,045).
+  - **S3 (exploratorio):** sin procedencia, el grafo queda por debajo del PU en todos los esquemas
+    (−0,048 a −0,263) y su desventaja crece al extrapolar. **Figura:** `fig_h3_graph.pdf`.
 - **(d) Validación de formabilidad** (negativos de Bartel, sintetizadas no perovskita; τ *in-sample*). — F3.4
   - 73 negativos verdaderos: PU (folds de `family`) FPR 0,308 y AUC 0,750; τ FPR 0,288 y AUC
     0,872, pero *in-sample*: 0,188 en la TableS1 frente a 0,556 fuera. El balance de carga no

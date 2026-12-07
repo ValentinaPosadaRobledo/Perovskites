@@ -207,14 +207,48 @@ correlation of rankings over the 45 seed pairs and by top-k overlap.
 
 ## 2.8 Graph model (H3)
 
-*[To be completed after the GPU runs.]* We re-evaluate the crystal-graph model of Gu et al.
-[@gu2022perovskite] in an isolated environment. Its published inference was reproduced exactly
-with the released weights (scores within 10⁻⁶; ensemble TPR 0.957 on their split). Deduplicating
-their random split by composition changed the TPR by +0.004 [−0.001, +0.010] (S2). For H3 the
-same architecture and hyperparameters are trained from scratch (without their MP-pretrained
-weights) with PU bagging on our folds, using (A) the lowest-energy perovskite MP entry of each
-composition and (S3, exploratory) an ideal cubic Pm-3m prototype for every composition, which
-removes structural provenance.
+We re-evaluate the crystal-graph model of Gu et al. [@gu2022perovskite] in an isolated
+environment, with their code. Its published inference was reproduced exactly with the released
+weights (scores within 10⁻⁶; ensemble TPR 0.957 on their split), and deduplicating their random
+split by composition changed the TPR by only +0.004 [−0.001, +0.010] (S2), so leakage between
+polymorphs does not explain their result.
+
+**Training protocol (fixed before training any graph model on the train pool).** The same
+architecture and hyperparameters as Gu et al. — a graph convolutional network with 64 atom
+features and one convolution, on graphs built with their code (7 Å neighbour radius), Adam with
+learning rate 10⁻³, batch size 512 and 50 epochs, keeping the epoch with the best validation
+ROC-AUC — trained **from scratch**, without their weights pretrained on MP data, so that no DFT
+information enters a comparison with a composition-only model. Each outer fold uses PU bagging with
+20 bags, as the composition model: all training positives and the same number of unlabelled
+compositions drawn with replacement, with 10 % of each class held out for validation; the test
+score is the mean over bags. There is no inner loop: H3 compares models at the composition
+model's P(ŷ = 1) in each fold (Section 2.6), so only test scores are needed. Seeds follow the
+same `SeedSequence` scheme, so A and S3 share the same random draws.
+
+**Structures.** (A, confirmatory) the lowest-energy perovskite MP entry of each composition — the
+entry used by `post_dft` and the symmetry-only baseline — available for 780 compositions (193 P,
+587 U); 49 of the 990 outer folds contain no such composition in test and are skipped. (S3,
+exploratory) an ideal cubic Pm-3m prototype for all 924 compositions, with A at (0, 0, 0), B at
+(½, ½, ½), O on the face centres and a = 2(r_B + 1.40 Å) from the Shannon radius of B used by t;
+where t is undefined (343 compositions, 342 of them U), a is the train-pool median (4.08 Å). S3
+removes the provenance of the structure: every composition gets an equally idealised geometry.
+
+**Execution.** All runs used one NVIDIA RTX 4090 with PyTorch 2.15.0 in deterministic mode
+(`torch.use_deterministic_algorithms`), 10 seeds, 941 folds for A and 990 for S3, in 5.6 h. Without
+deterministic mode two runs of the same fold differed by up to 0.027 in score; with it they are
+identical. Across devices, scores differ by up to 0.006 between two GPUs and 0.024 between GPU and
+CPU, so the device is recorded with the run.
+
+**Analysis.** For each positive c, D(c) = [h_graph,random(c) − h_PU,random(c)] −
+[h_graph,g(c) − h_PU,g(c)], with the graph thresholded at the composition model's P(ŷ = 1) in each
+fold and the composition model restricted to the same compositions. D > 0 means that the graph's
+advantage shrinks when extrapolating. As for H1 and H2, we use the hierarchical bootstrap and Holm
+over the four confirmatory schemes; a scheme meets the criterion if D > 0 with Holm-adjusted
+p < 0.05. **Provenance control:** the same contrast is computed for the symmetry-only baseline, and
+the preregistered rule states that if, under `random`, that baseline reaches ≥ 50 % of the graph's
+advantage over the composition model, the graph's advantage is interpreted as possibly due to
+structural provenance. S3 is reported with the same contrast and intervals, without a decision or
+Holm correction.
 
 ## 2.9 Deviations from the preregistration
 

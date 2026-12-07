@@ -70,16 +70,36 @@ because `cluster` folds range from 5 to 373 compositions.
 
 ## 3.3 Structure, graph models and provenance (H3)
 
-*[To be completed after the GPU runs (criterion A, confirmatory; S3, exploratory).]*
+With the MP perovskite structures (criterion A), the graph model recovers 0.935 of the positives
+under `random` at the composition model's P(ŷ = 1), an advantage of +0.040 over it (Fig. 6a). The
+advantage does **not** shrink when extrapolating: it falls to +0.005 under `loeo_A` and −0.019
+under `loeo_B`, but rises to +0.054 under `family` and +0.065 under `cluster`. The confirmatory
+contrast is accordingly not met in any scheme (Fig. 6b): D = +0.035 [−0.009, +0.087] under
+`loeo_A` (Holm p = 0.35), +0.059 [+0.008, +0.119] under `loeo_B` (p = 0.10), −0.014
+[−0.100, +0.070] under `family` (p = 0.73) and −0.025 [−0.073, +0.030] under `cluster` (p = 0.70).
+**H3 does not hold in any of the four schemes.**
 
-A baseline that only sees the space group and crystal system of each composition's MP
-perovskite entry already reaches TPR 0.896 under `random`, at P(ŷ = 1 | U) = 0.126 — matching the
-energy-above-hull model (0.895, 0.154). Structural provenance (relaxed, tilted experimental
-structures for P versus ideal cubic prototypes for most U) is thus sufficient to separate the
-classes, which motivates the S3 control. In Gu et al.'s own data, a symmetry-only baseline reaches
-TPR 0.30–0.39 and an element-only baseline 0.81 at their P(ŷ = 1 | U), against 0.957 for their
-graph model; there, much of the separation comes from the chemistry with which P and U were
-assembled (61 % of their positives have X ≠ O, F, against 9 % of the unlabelled).
+**Provenance control.** Under `random`, the symmetry-only baseline has no advantage over the
+composition model (−0.003; ratio to the graph's advantage −0.07), so the preregistered provenance
+rule is not triggered. Structure alone is nonetheless informative: the symmetry-only baseline,
+which sees only the space group and crystal system, already reaches TPR 0.896 under `random` at
+P(ŷ = 1 | U) = 0.126, matching the energy-above-hull model (0.895 at 0.154), and under `family` and
+`cluster` it also gains over the composition model (+0.030 and +0.045), much like the graph.
+
+**Without provenance (S3, exploratory).** When every composition is given an ideal cubic
+prototype, the graph model is below the composition model in every scheme: −0.048 under `random`,
+−0.140 under `loeo_B`, −0.263 under `family` and −0.167 under `cluster`. Its disadvantage grows
+when extrapolating (D = +0.092 [+0.029, +0.149], +0.215 [+0.081, +0.334] and +0.119
+[+0.065, +0.179] for `loeo_B`, `family` and `cluster`). Read together with the symmetry baseline,
+this suggests that the graph's edge with MP structures rests largely on distinguishing relaxed,
+tilted experimental structures from idealised hypothetical ones rather than on transferable
+chemistry. This interpretation is exploratory: the preregistered rule looks only at `random`,
+where the symmetry baseline shows no advantage, and does not capture it.
+
+In Gu et al.'s own data the situation differs: a symmetry-only baseline reaches TPR 0.30–0.39 and
+an element-only baseline 0.81 at their P(ŷ = 1 | U), against 0.957 for their graph model. There,
+much of the separation comes from the chemistry with which P and U were assembled (61 % of their
+positives have X ≠ O, F, against 9 % of the unlabelled).
 
 ## 3.4 Formability is not synthesisability
 
@@ -121,6 +141,7 @@ that MAGPIE, t and μ do not capture when extrapolating to new families.
 Figuras y tablas citadas (paper/figures, paper/tables; versiones _es para la tesis):
 Fig. 1 fig_tpr_by_scheme · Fig. 2 fig_h1_h2_confirmatory · Fig. 3 fig_sensitivity_h1 ·
 Fig. 4 fig_tpr_at_fixed_ppr (y fig_h2_delta_tau como complemento) · Fig. 5 fig_shap_groups ·
+Fig. 6 fig_h3_graph ·
 Tabla 1 tab_nadeau_bengio · Tabla 2 tab_formability · Tabla 3 tab_prior · Tabla 4 tab_shap_features.
 Numeración provisional: se fija al montar el manuscrito.
 -->

@@ -30,7 +30,7 @@ estabilidad acuosa y la discusión de aplicaciones biomédicas con sus limitacio
 particiones, protocolo, análisis estadístico, componente exploratorio y reproducibilidad)
 - **Alimentan:** F1.1–F1.8, F2.1–F2.4, F3.1–F3.6, F4.2–F4.3, F5.1–F5.3.
 
-## Capítulo 4. Resultados
+## Capítulo 4. Resultados — borrador en `cap4_resultados.md` (por ahora, solo H3)
 (= sección 4 del artículo: H1, H2, H3, formabilidad, interpretabilidad, sensibilidad)
 - Resultados provisionales de F3 (validación cruzada, descriptivos) en la sección 4 de
   `paper/manuscript_outline.md`; las figuras y tablas tienen versión en español (`*_es`).
