@@ -1,0 +1,93 @@
+{
+  "config": {
+    "data": {
+      "context_columns": [
+        "A",
+        "B",
+        "family",
+        "flag_high_pressure",
+        "flag_metastable_dft",
+        "flag_ambiguous_oxidation",
+        "flag_bartel_conflict",
+        "flag_no_charge_balance"
+      ],
+      "input": "data/processed/train_pool.parquet"
+    },
+    "description": "Ranking de las 731 composiciones no etiquetadas por la puntuación fuera de fold del PU pre_dft en random y en family, con la variabilidad del rango entre las 10 semillas.",
+    "hypotheses": [
+      "exploratorio"
+    ],
+    "inputs": {
+      "score_experiment": "f3_3_pu",
+      "score_model": "pu_pre_dft"
+    },
+    "name": "f4_4_ranking",
+    "ranking": {
+      "schemes": [
+        "random",
+        "family"
+      ],
+      "top_k": [
+        20,
+        50
+      ]
+    },
+    "resolved_inputs": {
+      "score_raw_sha256": "5fb57dd46cb86a1f417ddd1e65d8bb63ce1095b0a9a7a3e5f113be361d39143b",
+      "score_run": "results/f3_3_pu/20261119T211824Z_aacd15c3f6dd"
+    },
+    "roadmap_task": "F4.4"
+  },
+  "config_hash": "3ece4b72ef0b",
+  "counts": {
+    "agreement": {
+      "random_vs_family": {
+        "jaccard_top20": 0.25,
+        "jaccard_top50": 0.35135135135135137,
+        "overlap_top20": 8,
+        "overlap_top50": 26,
+        "spearman": 0.8818603975309226
+      }
+    },
+    "n_unlabeled": 731
+  },
+  "cpu": "x86_64",
+  "cpu_count": 4,
+  "git_commit": "342706e494b70b69bce675135e1ff12318f71d7b",
+  "git_dirty": false,
+  "mp_database_version": null,
+  "n_jobs": 1,
+  "omp_num_threads": "1",
+  "package_versions": {
+    "emmet-core": "0.88.3",
+    "matminer": "0.10.1",
+    "mp-api": "0.47.2",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "perovskite-pu": "0.1.0",
+    "pymatgen": "2026.10.24",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "shap": "0.54.1"
+  },
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "python_version": "3.12.3",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "status": "completed",
+  "timestamp_utc": "2026-12-07T23:16:11+00:00",
+  "timings": {
+    "total_s": 0.361
+  },
+  "uv_lock_sha256": "d391607ae1e0ac6a1158ea3fac6cf1af494a1b9058b9152f1565023ffe2eff79"
+}

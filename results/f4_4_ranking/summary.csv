@@ -1,0 +1,3 @@
+scheme,n_unlabeled,n_above_threshold_all_seeds,n_above_threshold_majority,rank_width_median,rank_width_median_top20,score_sd_median
+random,731,68,117,184,22.5,0.051969
+family,731,71,98,160,38.5,0.0474218

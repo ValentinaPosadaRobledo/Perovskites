@@ -1,0 +1,9 @@
+{
+  "random_vs_family": {
+    "spearman": 0.8818603975309226,
+    "jaccard_top20": 0.25,
+    "overlap_top20": 8,
+    "jaccard_top50": 0.35135135135135137,
+    "overlap_top50": 26
+  }
+}
