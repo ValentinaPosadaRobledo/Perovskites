@@ -1,0 +1,30 @@
+# F4.4 (artículo y tesis): ranking de las composiciones no etiquetadas de train_pool con su
+# incertidumbre entre semillas. Decisiones de la autora (2026-12-07):
+# - puntuación FUERA DE FOLD del PU pre_dft de F3.3 (10 semillas), en `random` (ranking
+#   principal, el mismo criterio que F5.2) y en `family` (extrapolación a familias nuevas);
+#   la del modelo final no se usa porque es in-sample;
+# - por candidata: media y DE de la puntuación, margen sobre el umbral del fold, fracción de
+#   semillas sobre el umbral y mediana, mínimo y máximo del rango entre semillas.
+# Las composiciones del holdout no están en train_pool: se ordenan, si acaso, después de F4.1.
+# Determinista: no usa semillas propias (las de F3.3 ya están en sus raw/).
+
+name: f4_4_ranking
+description: >-
+  Ranking de las 731 composiciones no etiquetadas por la puntuación fuera de fold del PU
+  pre_dft en random y en family, con la variabilidad del rango entre las 10 semillas.
+roadmap_task: F4.4
+hypotheses: [exploratorio]
+
+data:
+  input: data/processed/train_pool.parquet   # nunca el holdout
+  # Columnas de train_pool que se copian al ranking como contexto (marcas de sensibilidad).
+  context_columns: [A, B, family, flag_high_pressure, flag_metastable_dft,
+                    flag_ambiguous_oxidation, flag_bartel_conflict, flag_no_charge_balance]
+
+inputs:
+  score_experiment: f3_3_pu     # última corrida en results/runs_index.csv
+  score_model: pu_pre_dft
+
+ranking:
+  schemes: [random, family]     # el primero ordena ranking.csv
+  top_k: [20, 50]               # estabilidad entre semillas y acuerdo entre esquemas
