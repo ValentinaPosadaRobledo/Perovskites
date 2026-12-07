@@ -1,0 +1,37 @@
+{
+  "date_utc": "2026-12-07T22:54:15+00:00",
+  "git_commit": "5d76ef29c557160f3203462e79a1765781da35d0",
+  "git_dirty": false,
+  "dry_run": false,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "bootstrap_seed": 20261113,
+  "graph_run_dir": "results/f3_5_gu/h3/20261130T222306Z_utp_rtx4090",
+  "graph_raw_sha256": "1ff8488cd3e5663fb1d3b194b19ecae7e4c625f8864f5dc3ae99b8011b448843",
+  "pu_run_dir": "results/f3_3_pu/20261119T211824Z_aacd15c3f6dd",
+  "pu_raw_sha256": "5fb57dd46cb86a1f417ddd1e65d8bb63ce1095b0a9a7a3e5f113be361d39143b",
+  "baselines_run_dir": "results/f2_4_baselines/20261119T211726Z_131d75672dea",
+  "baselines_raw_sha256": "c95a0e7cede111db265ca84cdfbe14dd30bf2133e33afe3d16f6fa2dc3c72a93",
+  "provenance": {
+    "advantage_graph_random": 0.03989637305699482,
+    "advantage_symmetry_random": -0.0026367803196455956,
+    "ratio": -0.06609072749241558,
+    "threshold": 0.5,
+    "graph_has_advantage": true,
+    "provenance_flag": false
+  },
+  "n_compositions": {
+    "A": 780,
+    "S3": 924
+  }
+}
