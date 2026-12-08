@@ -1,0 +1,264 @@
+{
+  "config": {
+    "baselines_source": "configs/experiments/f2_4_baselines.yaml",
+    "data": {
+      "input": "data/processed/train_pool.parquet"
+    },
+    "description": "Modelos finales (PU pre_dft y post_dft y líneas base aprendidas) ajustados con todo train_pool, con su umbral a recall 0,90 del bucle interno, para la evaluación única de F4.1.",
+    "execution": {
+      "dev_mode": false,
+      "n_jobs": -1
+    },
+    "hypotheses": [
+      "descriptivo"
+    ],
+    "learned_baselines": [
+      "ehull_model",
+      "symmetry_model",
+      "trivial_random"
+    ],
+    "name": "f4_1_final_models",
+    "pu_models": [
+      "pu_pre_dft",
+      "pu_post_dft"
+    ],
+    "pu_source": "configs/experiments/f3_3_pu.yaml",
+    "resolved": {
+      "baselines_inner_cv": {
+        "n_splits": 3,
+        "split": "stratified",
+        "target_recall": 0.9
+      },
+      "learned_baselines": {
+        "ehull_model": {
+          "estimator": "logistic",
+          "inputs": [
+            "ehull"
+          ],
+          "kind": "model",
+          "params": {
+            "C": 1.0
+          },
+          "role": "principal",
+          "subset": "post_dft"
+        },
+        "symmetry_model": {
+          "estimator": "logistic_onehot",
+          "inputs": [
+            "spacegroup_number",
+            "crystal_system"
+          ],
+          "kind": "model",
+          "params": {
+            "C": 1.0,
+            "min_frequency": 5
+          },
+          "role": "principal",
+          "subset": "post_dft"
+        },
+        "trivial_random": {
+          "estimator": "random_scores",
+          "inputs": [],
+          "kind": "model",
+          "params": {},
+          "role": "principal",
+          "subset": "all"
+        }
+      },
+      "pu_inner_cv": {
+        "n_splits": 3,
+        "split": "stratified",
+        "target_recall": 0.9
+      },
+      "pu_models": {
+        "pu_post_dft": {
+          "bagging": {
+            "n_bags": 20,
+            "unlabeled_sample_size": "n_positive"
+          },
+          "family": "post_dft",
+          "kind": "pu_bagging",
+          "preprocessing": {
+            "add_missing_indicator": true
+          },
+          "role": "upper_bound",
+          "search": {
+            "learners": {
+              "gradient_boosting": {
+                "fixed": {
+                  "learning_rate": 0.1,
+                  "n_estimators": 50
+                },
+                "space": {
+                  "max_depth": [
+                    2,
+                    3,
+                    5
+                  ],
+                  "max_features": [
+                    "sqrt",
+                    0.3,
+                    0.5
+                  ],
+                  "min_samples_leaf": [
+                    1,
+                    5,
+                    10
+                  ],
+                  "subsample": [
+                    0.8,
+                    1.0
+                  ]
+                }
+              },
+              "random_forest": {
+                "fixed": {
+                  "n_estimators": 25
+                },
+                "space": {
+                  "max_depth": [
+                    null,
+                    5,
+                    10,
+                    20
+                  ],
+                  "max_features": [
+                    "sqrt",
+                    0.3,
+                    0.5
+                  ],
+                  "min_samples_leaf": [
+                    1,
+                    2,
+                    5,
+                    10
+                  ]
+                }
+              }
+            },
+            "n_iter": 15
+          },
+          "subset": "family"
+        },
+        "pu_pre_dft": {
+          "bagging": {
+            "n_bags": 20,
+            "unlabeled_sample_size": "n_positive"
+          },
+          "family": "pre_dft",
+          "kind": "pu_bagging",
+          "preprocessing": {
+            "add_missing_indicator": true
+          },
+          "role": "principal",
+          "search": {
+            "learners": {
+              "gradient_boosting": {
+                "fixed": {
+                  "learning_rate": 0.1,
+                  "n_estimators": 50
+                },
+                "space": {
+                  "max_depth": [
+                    2,
+                    3,
+                    5
+                  ],
+                  "max_features": [
+                    "sqrt",
+                    0.3,
+                    0.5
+                  ],
+                  "min_samples_leaf": [
+                    1,
+                    5,
+                    10
+                  ],
+                  "subsample": [
+                    0.8,
+                    1.0
+                  ]
+                }
+              },
+              "random_forest": {
+                "fixed": {
+                  "n_estimators": 25
+                },
+                "space": {
+                  "max_depth": [
+                    null,
+                    5,
+                    10,
+                    20
+                  ],
+                  "max_features": [
+                    "sqrt",
+                    0.3,
+                    0.5
+                  ],
+                  "min_samples_leaf": [
+                    1,
+                    2,
+                    5,
+                    10
+                  ]
+                }
+              }
+            },
+            "n_iter": 15
+          },
+          "subset": "family"
+        }
+      }
+    },
+    "roadmap_task": "F4.1"
+  },
+  "config_hash": "123e5c7928d0",
+  "consistency_with_f4_3": {
+    "f4_3_run": "results/f4_3_shap/20261120T180018Z_ff0dace0b37f",
+    "max_threshold_diff": 5.551115123125783e-17,
+    "n_seeds": 10,
+    "same_candidate": true
+  },
+  "cpu": "x86_64",
+  "cpu_count": 4,
+  "dev_mode": false,
+  "git_commit": "09ca2ac3f6cd9882aa1b5b5f965dbb525f6f91ad",
+  "git_dirty": false,
+  "mp_database_version": "2026.09.28",
+  "n_jobs": -1,
+  "n_tasks": 50,
+  "omp_num_threads": "1",
+  "package_versions": {
+    "emmet-core": "0.88.3",
+    "matminer": "0.10.1",
+    "mp-api": "0.47.2",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "perovskite-pu": "0.1.0",
+    "pymatgen": "2026.10.24",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "shap": "0.54.1"
+  },
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "python_version": "3.12.3",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "status": "completed",
+  "timestamp_utc": "2026-12-08T01:00:09+00:00",
+  "timings": {
+    "total_s": 260.691
+  },
+  "uv_lock_sha256": "d391607ae1e0ac6a1158ea3fac6cf1af494a1b9058b9152f1565023ffe2eff79"
+}

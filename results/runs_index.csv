@@ -20,3 +20,4 @@ timestamp_utc,experiment,run_dir,git_commit,git_dirty,config_hash,n_seeds,n_jobs
 2026-11-20T20:04:16+00:00,f5_2_pareto,results/f5_2_pareto/20261120T200416Z_f183ac6dd5f7,b9b1c47a527040849451a4f1e4cf8a7ae9a19e57,False,f183ac6dd5f7,0,1,0.65
 2026-11-24T15:23:58+00:00,f5_2_pareto,results/f5_2_pareto/20261124T152358Z_9cfd42873380,a54dba9f8073690b941283beb253ffcd72767b9a,False,9cfd42873380,0,1,8.506
 2026-12-07T23:16:11+00:00,f4_4_ranking,results/f4_4_ranking/20261207T231611Z_3ece4b72ef0b,342706e494b70b69bce675135e1ff12318f71d7b,False,3ece4b72ef0b,10,1,0.361
+2026-12-08T01:00:09+00:00,f4_1_final_models,results/f4_1_final_models/20261208T010009Z_123e5c7928d0,09ca2ac3f6cd9882aa1b5b5f965dbb525f6f91ad,False,123e5c7928d0,10,-1,260.691
