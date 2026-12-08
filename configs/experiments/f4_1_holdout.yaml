@@ -1,0 +1,32 @@
+# F4.1, paso 2 (preregistro §5.1): evaluación ÚNICA en el conjunto reservado. Se ejecuta UNA
+# vez, con HOLDOUT_UNLOCK=1, después del depósito del preregistro en OSF y del paso 1
+# (f4_1_final_models). Validación externa DESCRIPTIVA: no se vuelven a decidir H1–H3.
+
+name: f4_1_holdout
+description: >-
+  TPR y P(ŷ=1|U) de los modelos finales y las líneas base en el conjunto reservado, con IC por
+  bootstrap jerárquico por elemento B, comparación con τ y ranking de las no etiquetadas.
+roadmap_task: F4.1
+hypotheses: [descriptivo]
+
+inputs:
+  final_models_experiment: f4_1_final_models   # última corrida en results/runs_index.csv
+
+# Reglas de F2.4 con sus umbrales externos (§6).
+rules_source: configs/experiments/f2_4_baselines.yaml
+rules: [tau_bartel, t_window_bartel, ehull_0p05, charge_balance_icsd]
+
+# Orden de los modelos en las tablas; fija también el flujo de bootstrap de cada uno.
+report_order: [pu_pre_dft, pu_post_dft, tau_bartel, t_window_bartel, ehull_0p05, ehull_model,
+               symmetry_model, charge_balance_icsd, trivial_random]
+
+bootstrap:
+  n_boot: 10000                  # semilla: bootstrap_seed de configs/seeds.yaml
+
+vs_reference: {model: pu_pre_dft, reference: tau_bartel}   # a la P(ŷ=1) de τ (§7.2)
+
+curve_ppr: [0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50]
+
+expectation:                     # preregistro §5.1: TPR de CV de F3.3 en family y loeo_B
+  model: pu_pre_dft
+  cv_interval: [0.689, 0.847]
