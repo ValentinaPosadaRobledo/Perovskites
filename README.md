@@ -78,4 +78,4 @@ según la política de la revista; la IA no figura como autora.
 
 ## Autoría
 
-Valentina Posada.
+Valentina Posada Robledo, María Paula Rodas Villada y Delany Ramírez del Río (director).

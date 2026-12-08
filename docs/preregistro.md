@@ -15,7 +15,7 @@
 etiquetado (PU learning) para predecir la sintetizabilidad de perovskitas óxido ABO₃ con
 control de fuga de información.
 
-**Autora:** Valentina Posada · **Primer borrador:** 2026-11-13 · **Versión para el depósito:** 2026-12-07 · **DOI (OSF):** *(se anota tras el depósito)*
+**Autores:** Valentina Posada Robledo, María Paula Rodas Villada y Delany Ramírez del Río (director) · **Primer borrador:** 2026-11-13 · **Versión para el depósito:** 2026-12-07 · **DOI (OSF):** *(se anota tras el depósito)*
 
 ---
 
@@ -80,11 +80,11 @@ por grupo.
   positivas; 93 U)**. `train_pool`: 924 composiciones (193 P). Selección en el intento 2.
 - **Archivo:** `data/splits/holdout_frozen.csv` (forma canónica: ordenado, LF, UTF-8).
 - **SHA-256:** `8eb201620f3851b1e007afb22a1152f584ce344928752d663e65dfc381937e15`
-  (coincide con `data/splits/HASHES.json`; creado desde el commit `32535bd`).
+  (coincide con `data/splits/HASHES.json`; creado desde el commit `22a471a`).
 - **Acceso:** una sola evaluación (F4.1) mediante `load_holdout()` con `HOLDOUT_UNLOCK=1`,
   después de depositar este preregistro.
 
-### 5.1 Protocolo de la evaluación única (F4.1) *(fijado el 2026-12-07, antes de abrir el conjunto; decisión de la autora; ver §12)*
+### 5.1 Protocolo de la evaluación única (F4.1) *(fijado el 2026-12-07, antes de abrir el conjunto; decisión de los autores; ver §12)*
 
 - **Naturaleza: validación externa descriptiva.** H1–H3 se decidieron en validación cruzada
   (§8) y **no se vuelven a decidir** en el conjunto reservado: con 33 positivas, el IC 95 % de
@@ -373,7 +373,7 @@ a τ (N = 250).
   esquemas, es < 0,025; superioridad (secundaria) con P*(Δ* ≤ 0), también con Holm.
 - Un valor p bootstrap igual a 0 se informa como < 1/B.
 
-**Comparaciones secundarias con Nadeau–Bengio** *(diseño fijado el 2026-11-20 por la autora,
+**Comparaciones secundarias con Nadeau–Bengio** *(diseño fijado el 2026-11-20 por los autores,
 después de ver F3.3 y antes de calcularlas; no confirmatorias; ver §12)*:
 
 - Modelo de referencia: PU `pre_dft`. Se compara con `post_dft`, el modelo de solo E_hull y
@@ -457,7 +457,7 @@ particiona por **cristal**.
 
 **S3. Control de H3 sin procedencia de la estructura: prototipos cúbicos ideales**
 *(añadido 2026-11-19, antes de entrenar ningún modelo de grafos sobre `train_pool`; decisión
-de la autora)*. Motivación: con la entrada de MP de menor E_hull, nuestras positivas son
+de los autores)*. Motivación: con la entrada de MP de menor E_hull, nuestras positivas son
 estructuras experimentales inclinadas (B–O–B mediano ≈ 149°) y las no etiquetadas, prototipos
 cúbicos (180°); un modelo de grafos puede aprender la procedencia y no la sintetizabilidad
 (`docs/borradores/f3_5_h3_estructuras.md`).
@@ -483,11 +483,11 @@ cúbicos (180°); un modelo de grafos puede aprender la procedencia y no la sint
   (a = 4,08 Å) la usan 343 composiciones: 342 U y 1 P, porque t no está definido sin balance
   de carga de Bartel, que falta en 287 U y en ninguna P. El valor de a lleva así la misma
   información que el indicador de t faltante del PU `pre_dft` (derivada de la composición,
-  anterior a la síntesis). Se mantiene la regla, por decisión de la autora, para que la
+  anterior a la síntesis). Se mantiene la regla, por decisión de los autores, para que la
   comparación con `pre_dft` use la misma información.
 
 **Protocolo del modelo de grafos en H3 y S3** *(fijado 2026-11-20, antes de entrenar;
-decisiones de la autora)*:
+decisiones de los autores)*:
 
 - Arquitectura e hiperparámetros **fijos de Gu et al.**: GCNN de 64 features y 1
   convolución, grafos de su `CIFData` (radio 7 Å), Adam con lr 0,001, lote 512, 50 épocas y
@@ -514,7 +514,7 @@ decisiones de la autora)*:
 | Fecha | Desviación | Motivo | Efecto esperado |
 |---|---|---|---|
 | 2026-11-14 | **20 bolsas** en el bagging PU en lugar de las 50 propuestas (§6) | Coste: con 4 núcleos en paralelo, 50 bolsas eran ~27 h para las 10 semillas. Decisión por coste, antes de analizar resultados del modelo PU | Ninguno detectable: control 20 frente a 50 en 100 folds externos, ΔTPR +0,001 (`pre_dft`) y +0,018 (`post_dft`), Spearman 0,995–0,996 cuando se elige el mismo candidato |
-| *(fecha del depósito)* | **El preregistro se congela y deposita después de ver los resultados de validación cruzada**: F3.2–F3.6 y las decisiones de H1–H3 en validación cruzada (F4.2; H1 se sostiene en 2 de 4 esquemas, H2 en 1 de 4 y H3 en 0 de 4), no antes de entrenar | El plan solo exigía congelarlo antes de abrir el conjunto de prueba reservado (F4.1); el depósito en OSF se dejó para el final de F4.2 | Las reglas confirmatorias (§7–9) están fechadas en el historial de git antes de descargar los datos (commit `e9ff6bc`, 2026-11-13 14:57 UTC; datos a las 19:21) y no cambiaron después. Lo que el depósito garantiza es el protocolo del conjunto reservado (§5 y §5.1), que sigue sin abrir |
+| *(fecha del depósito)* | **El preregistro se congela y deposita después de ver los resultados de validación cruzada**: F3.2–F3.6 y las decisiones de H1–H3 en validación cruzada (F4.2; H1 se sostiene en 2 de 4 esquemas, H2 en 1 de 4 y H3 en 0 de 4), no antes de entrenar | El plan solo exigía congelarlo antes de abrir el conjunto de prueba reservado (F4.1); el depósito en OSF se dejó para el final de F4.2 | Las reglas confirmatorias (§7–9) están fechadas en el historial de git antes de descargar los datos (commit `d5c4862`, 2026-11-13 14:57 UTC; datos a las 19:21) y no cambiaron después. Lo que el depósito garantiza es el protocolo del conjunto reservado (§5 y §5.1), que sigue sin abrir |
 | 2026-11-19 | **Se añade S3** (§10b): control exploratorio de H3 con prototipos cúbicos ideales para todas las composiciones | Con la entrada de menor E_hull, la procedencia (experimental inclinada frente a prototipo cúbico) separa casi por completo P de U; S3 permite separar estructura de procedencia | Ninguno sobre las decisiones confirmatorias: H3 se decide con el criterio A, como estaba previsto. Duplica el cómputo del modelo de grafos. Decidido antes de entrenar ningún grafo sobre `train_pool` |
 | 2026-11-20 | **Modelo de grafos sin la transferencia de Gu** (desde cero), sin bucle interno y con 20 bolsas PU en vez de sus 100 modelos | Sus pesos base vienen de datos de MP (información de DFT en una comparación con `pre_dft`); el bucle interno no hace falta para comparar a igual P(ŷ=1); 20 bolsas, como el PU composicional | El grafo puede rendir menos que en su artículo; se reproduce su arquitectura, no su preentrenamiento. Decidido antes de entrenar |
 | 2026-11-20 | **Pares y métrica de las comparaciones secundarias de Nadeau–Bengio** (§9) fijados después de ver F3.3 | §9 nombraba el test y los esquemas, pero no los pares ni la métrica | Ninguno sobre H1–H3: son comparaciones no confirmatorias. Se fijaron antes de calcularlas, con las líneas base de §6 salvo el umbral fijo de E_hull (ordena casi igual que el modelo de solo E_hull: Spearman 0,997), el clasificador trivial y las variantes de sensibilidad |

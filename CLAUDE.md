@@ -158,7 +158,12 @@ al. (2022). **No** se propone un algoritmo nuevo.
   - Commits pequeños con mensajes descriptivos en español.
   - **Antes de cada commit, mostrar el diff y pedir confirmación explícita a la usuaria.**
   - **No añadir trailers de coautoría de IA** (ni `Co-Authored-By` ni enlaces de sesión).
-  - Autoría: Valentina Posada.
+  - Autoría *(modificada el 2026-12-08; ver bitácora)*: en los documentos, **Valentina Posada
+    Robledo, María Paula Rodas Villada y Delany Ramírez del Río** (director). En git, autora
+    "Valentina Posada Robledo <valentina.posada@utp.edu.co>" con las líneas
+    `Co-authored-by: María Paula Rodas Villada <paula.rodas1@utp.edu.co>` y
+    `Co-authored-by: Delany Ramírez del Río <delram@utp.edu.co>` (coautores humanos; siguen
+    prohibidos los trailers de IA).
 - **Publicación:** al cerrar, Zenodo (código + datos derivados redistribuibles) con DOI.
   Declarar el uso de asistentes de IA (Claude Code) según la política de la revista; la IA
   no figura como autora.

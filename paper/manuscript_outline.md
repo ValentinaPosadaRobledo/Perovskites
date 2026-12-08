@@ -1,5 +1,7 @@
 # Esquema del artículo
 
+**Autores:** Valentina Posada Robledo, María Paula Rodas Villada y Delany Ramírez del Río
+
 **Revista objetivo:** *Digital Discovery* (RSC). Alternativa: *JCIM* (ACS).
 **Alcance:** OE1–OE3 (H1–H3). Núcleo: benchmark de sintetizabilidad con control de fuga.
 **Título de trabajo:** Evaluación de la generalización de modelos PU learning de

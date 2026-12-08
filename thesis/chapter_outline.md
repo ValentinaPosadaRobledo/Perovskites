@@ -1,5 +1,7 @@
 # Esquema de la tesis
 
+**Autores:** Valentina Posada Robledo, María Paula Rodas Villada y Delany Ramírez del Río (director).
+
 **Alcance:** OE1–OE4. Incluye el artículo (capítulos 3–6), el capítulo exploratorio de
 estabilidad acuosa y la discusión de aplicaciones biomédicas con sus limitaciones.
 

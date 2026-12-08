@@ -69,7 +69,7 @@ Excel o en Google Sheets.
 
 ## Resumen
 
-- **Casos revisados: 59/59** (Valentina Posada, 2026-11-13). Planilla con los veredictos:
+- **Casos revisados: 59/59** (Valentina Posada Robledo, 2026-11-13). Planilla con los veredictos:
   `docs/validacion_manual_casos.csv`. Informe generado: `results/f1_4_validacion_manual/informe.md`.
 - **Concordancia en las clasificaciones firmes: 42/42** (IC 95 % Clopper–Pearson: 91,6–100 %).
 - **Casos límite (17):** 3 perovskitas (InRhO₃, LaYO₃, ScCrO₃), 6 no perovskitas (tipo LiNbO₃

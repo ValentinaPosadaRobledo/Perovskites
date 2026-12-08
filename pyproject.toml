@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Evaluación de la generalización de modelos PU learning para la sintetizabilidad de perovskitas óxido ABO3 con control de fuga de información."
 readme = "README.md"
 authors = [
-    { name = "Valentina Posada", email = "valentina.posada@utp.edu.co" }
+    { name = "Valentina Posada Robledo", email = "valentina.posada@utp.edu.co" },
+    { name = "María Paula Rodas Villada", email = "paula.rodas1@utp.edu.co" },
+    { name = "Delany Ramírez del Río", email = "delram@utp.edu.co" },
 ]
 requires-python = ">=3.12,<3.13"
 dependencies = [
