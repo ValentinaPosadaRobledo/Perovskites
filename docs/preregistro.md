@@ -1,7 +1,8 @@
-# Preregistro — BORRADOR
+# Preregistro — versión para el depósito en OSF (F4.0)
 
-> **Estado:** borrador (F0.4). **No congelado.** Se congela y se deposita en OSF en la
-> tarea F4.0, **antes** de abrir el holdout (F4.1). Toda desviación posterior se declara
+> **Estado:** versión para depositar en OSF (F4.0), preparada el 2026-12-07. Se congela en el
+> momento del depósito, **antes** de abrir el conjunto de prueba reservado (F4.1); el DOI del
+> registro se anota aquí sin cambiar nada más. Toda desviación posterior se declara
 > explícitamente en el artículo.
 >
 > **Fijado el 2026-11-13, antes de descargar ningún dato:** δ₁, δ₂, el punto de operación,
@@ -14,7 +15,7 @@
 etiquetado (PU learning) para predecir la sintetizabilidad de perovskitas óxido ABO₃ con
 control de fuga de información.
 
-**Autora:** Valentina Posada · **Fecha del borrador:** 2026-11-13
+**Autora:** Valentina Posada · **Primer borrador:** 2026-11-13 · **Versión para el depósito:** 2026-12-07 · **DOI (OSF):** *(se anota tras el depósito)*
 
 ---
 
@@ -82,6 +83,54 @@ por grupo.
   (coincide con `data/splits/HASHES.json`; creado desde el commit `32535bd`).
 - **Acceso:** una sola evaluación (F4.1) mediante `load_holdout()` con `HOLDOUT_UNLOCK=1`,
   después de depositar este preregistro.
+
+### 5.1 Protocolo de la evaluación única (F4.1) *(fijado el 2026-12-07, antes de abrir el conjunto; decisión de la autora; ver §12)*
+
+- **Naturaleza: validación externa descriptiva.** H1–H3 se decidieron en validación cruzada
+  (§8) y **no se vuelven a decidir** en el conjunto reservado: con 33 positivas, el IC 95 % de
+  una TPR cercana a 0,8 tiene una anchura de ±0,14 por binomial, sin contar la agrupación por
+  elemento, y no hay potencia para δ₁ = δ₂ = 0,05.
+- **Dos pasos, con la frontera en el desbloqueo.**
+  1. **Antes de abrir el conjunto:** para cada semilla 0–9 se ajusta el modelo final sobre
+     **todo** `train_pool`, con el bucle interno de §7.1 (candidato y umbral a recall nominal
+     0,90; el mismo procedimiento que el modelo final de F4.3). Los umbrales, los candidatos
+     elegidos y el hash de los modelos se escriben y se registran en git antes del
+     desbloqueo.
+  2. **Después:** con `HOLDOUT_UNLOCK=1`, se leen las composiciones del conjunto reservado
+     con `load_holdout()`, se puntúan con los modelos del paso 1 y se aplican los umbrales
+     **sin cambios**.
+- **Modelos:**
+  - PU `pre_dft`, el modelo principal;
+  - PU `post_dft`, cota superior informada por el hull, solo sobre las composiciones del
+    conjunto con polimorfo perovskita en MP;
+  - las líneas base de §6 con sus reglas: τ < 4,18, ventana de t de Bartel, E_hull ≤ 0,05,
+    solo E_hull, solo simetría, balance de carga con estados de ICSD y clasificador trivial.
+  - El modelo de grafos no se evalúa en el conjunto reservado.
+- **Métricas:**
+  - TPR micro-agregada sobre las 33 P y P(ŷ = 1 | U) sobre las 93 U: media y DE entre las
+    10 semillas;
+  - IC 95 % por bootstrap jerárquico por elemento B (nivel 1: los 8 elementos reservados,
+    estratificados por familia como en `family`; nivel 2: composiciones dentro de cada
+    elemento), con B = 10 000 y la semilla `bootstrap_seed`. Cada modelo tiene su propio
+    flujo, `SeedSequence(bootstrap_seed, spawn_key=(100, i))`, con i su posición en
+    `configs/experiments/f4_1_holdout.yaml`. Es distinto de los flujos de H1–H3;
+  - TPR por elemento B (descriptiva);
+  - curva TPR frente a P(ŷ = 1) de todos los modelos;
+  - ΔTPR del PU `pre_dft` frente a τ a la P(ŷ = 1) de τ, con su IC (descriptiva).
+- **Expectativa preregistrada (no es una regla de decisión):** el conjunto reservado se define
+  por elementos B que el modelo no vio, como `loeo_B` y `family`. Se espera una TPR del PU
+  `pre_dft` comparable a la de validación cruzada en esos esquemas (0,847 en `loeo_B` y 0,689
+  en `family`, F3.3). Se informa si el IC 95 % del conjunto reservado se solapa con el
+  intervalo [0,689; 0,847]. Una TPR por debajo de él se discute como pérdida adicional al
+  extrapolar a elementos nuevos.
+- **Ranking:** las 93 U del conjunto reservado se ordenan con el modelo final de cada semilla
+  (aquí sí fuera de muestra), con la misma incertidumbre entre semillas que F4.4, y se
+  informan aparte.
+- **Una sola ejecución.**
+  - Si falla por un error de código, se corrige, se relanza y se declara, con el diff, en
+    el artículo.
+  - Cualquier otra repetición o análisis no previsto aquí se declara como desviación y se
+    marca como exploratorio.
 
 ## 6. Modelos y líneas base
 
@@ -465,8 +514,9 @@ decisiones de la autora)*:
 | Fecha | Desviación | Motivo | Efecto esperado |
 |---|---|---|---|
 | 2026-11-14 | **20 bolsas** en el bagging PU en lugar de las 50 propuestas (§6) | Coste: con 4 núcleos en paralelo, 50 bolsas eran ~27 h para las 10 semillas. Decisión por coste, antes de analizar resultados del modelo PU | Ninguno detectable: control 20 frente a 50 en 100 folds externos, ΔTPR +0,001 (`pre_dft`) y +0,018 (`post_dft`), Spearman 0,995–0,996 cuando se elige el mismo candidato |
-| *(fecha de F4.0)* | **El preregistro se congela y deposita después de ver los resultados de validación cruzada** de F3.2–F3.4 (y de las sensibilidades de F3.6 que estén hechas), no antes de entrenar | El plan solo exigía congelarlo antes de abrir el conjunto de prueba reservado (F4.1); el depósito en OSF se dejó para el final de F3 | Las reglas confirmatorias (§7–9) están fechadas en el historial de git antes de descargar los datos (commit `e9ff6bc`, 2026-11-13 14:57 UTC; datos a las 19:21) y no cambiaron después. El conjunto reservado sigue sin abrir |
+| *(fecha del depósito)* | **El preregistro se congela y deposita después de ver los resultados de validación cruzada**: F3.2–F3.6 y las decisiones de H1–H3 en validación cruzada (F4.2; H1 se sostiene en 2 de 4 esquemas, H2 en 1 de 4 y H3 en 0 de 4), no antes de entrenar | El plan solo exigía congelarlo antes de abrir el conjunto de prueba reservado (F4.1); el depósito en OSF se dejó para el final de F4.2 | Las reglas confirmatorias (§7–9) están fechadas en el historial de git antes de descargar los datos (commit `e9ff6bc`, 2026-11-13 14:57 UTC; datos a las 19:21) y no cambiaron después. Lo que el depósito garantiza es el protocolo del conjunto reservado (§5 y §5.1), que sigue sin abrir |
 | 2026-11-19 | **Se añade S3** (§10b): control exploratorio de H3 con prototipos cúbicos ideales para todas las composiciones | Con la entrada de menor E_hull, la procedencia (experimental inclinada frente a prototipo cúbico) separa casi por completo P de U; S3 permite separar estructura de procedencia | Ninguno sobre las decisiones confirmatorias: H3 se decide con el criterio A, como estaba previsto. Duplica el cómputo del modelo de grafos. Decidido antes de entrenar ningún grafo sobre `train_pool` |
 | 2026-11-20 | **Modelo de grafos sin la transferencia de Gu** (desde cero), sin bucle interno y con 20 bolsas PU en vez de sus 100 modelos | Sus pesos base vienen de datos de MP (información de DFT en una comparación con `pre_dft`); el bucle interno no hace falta para comparar a igual P(ŷ=1); 20 bolsas, como el PU composicional | El grafo puede rendir menos que en su artículo; se reproduce su arquitectura, no su preentrenamiento. Decidido antes de entrenar |
 | 2026-11-20 | **Pares y métrica de las comparaciones secundarias de Nadeau–Bengio** (§9) fijados después de ver F3.3 | §9 nombraba el test y los esquemas, pero no los pares ni la métrica | Ninguno sobre H1–H3: son comparaciones no confirmatorias. Se fijaron antes de calcularlas, con las líneas base de §6 salvo el umbral fijo de E_hull (ordena casi igual que el modelo de solo E_hull: Spearman 0,997), el clasificador trivial y las variantes de sensibilidad |
-| *(si aplica)* | F3.5 (modelo de grafos) incompleta al congelar | Pendiente de cómputo | Si F3.5 y su plan B fallan en 3 semanas, H3 pasa a exploratoria (regla de parada de §8) |
+| 2026-12-07 | **No aplica:** F3.5 se completó (A y S3 con 10 semillas en GPU, `results/f3_5_gu/h3/`); H3 se decidió con el criterio A como estaba previsto | — | Ninguno |
+| 2026-12-07 | **Protocolo de la evaluación en el conjunto reservado (§5.1)** precisado después de ver la validación cruzada y antes de abrirlo | §5 solo fijaba el acceso único, no los modelos, las métricas ni el tipo de inferencia | Se declara descriptivo (sin decidir de nuevo H1–H3). Las cifras de validación cruzada que cita la expectativa son las de F3.3 |
