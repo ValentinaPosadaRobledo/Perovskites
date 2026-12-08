@@ -1,6 +1,6 @@
 # F4.2: pruebas confirmatorias de H1 y H2 (validación cruzada)
 
-Entradas: `results/f3_3_pu/20261119T211824Z_aacd15c3f6dd` (modelo `pu_pre_dft`) y `results/f2_4_baselines/20261119T211726Z_131d75672dea` (τ); semillas 0–9; bootstrap jerárquico B = 10000, semilla 20261113; commit `ab07040`.
+Entradas: `results/f3_3_pu/20261119T211824Z_aacd15c3f6dd` (modelo `pu_pre_dft`) y `results/f2_4_baselines/20261119T211726Z_131d75672dea` (τ); semillas 0–9; bootstrap jerárquico B = 10000, semilla 20261113; commit `6626a92`.
 
 ## H1 — caída de TPR de `random` a cada esquema (modelo PU `pre_dft`)
 

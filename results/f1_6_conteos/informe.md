@@ -1,6 +1,6 @@
 # Informe F1.6: conteos
 
-> Generado por `scripts/report_f1_6.py` (commit `1d11732`).
+> Generado por `scripts/report_f1_6.py` (commit `ed3d1ce`).
 > No editar a mano. Tablas completas: `counts_by_A.csv`, `counts_by_B.csv`, `counts_by_family.csv`.
 
 ## 1. Punto de decisión del ROADMAP

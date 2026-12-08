@@ -1,7 +1,7 @@
 # Informe F3.3: bagging PU (10 semillas)
 
-> Generado por `scripts/report_f3_3.py` (commit `60fabb5`) a partir de
-> `results/f3_3_pu/20261114T164434Z_aacd15c3f6dd` (corrida con el commit `3c24acf`; semillas [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+> Generado por `scripts/report_f3_3.py` (commit `4883caf`) a partir de
+> `results/f3_3_pu/20261114T164434Z_aacd15c3f6dd` (corrida con el commit `bb5d404`; semillas [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 > última ejecución 87 min) y de las líneas base `results/f2_4_baselines/20261114T013022Z_00a61daabfdf` (mismas semillas).
 > No editar a mano. Configuración: `configs/experiments/f3_3_pu.yaml`. Solo `train_pool`.
 

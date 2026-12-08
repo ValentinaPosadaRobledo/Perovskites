@@ -1,6 +1,6 @@
 # F5.3: lixiviación de los sitios A y B (tesis, exploratorio)
 
-Entradas: `results/f5_1_pourbaix/20261120T200254Z_069e8fc918f9/pourbaix.csv`, `results/f5_2_pareto/20261124T152358Z_9cfd42873380/candidates.csv`; commit `c60ba27`. Lectura termodinámica del diagrama de Pourbaix: un sitio se lixivia si su metal aparece en alguna especie disuelta estable en la ventana de −0,2 a +0,4 V. No es una cinética de disolución.
+Entradas: `results/f5_1_pourbaix/20261120T200254Z_069e8fc918f9/pourbaix.csv`, `results/f5_2_pareto/20261124T152358Z_9cfd42873380/candidates.csv`; commit `ccdbdba`. Lectura termodinámica del diagrama de Pourbaix: un sitio se lixivia si su metal aparece en alguna especie disuelta estable en la ventana de −0,2 a +0,4 V. No es una cinética de disolución.
 
 ## Patrones a pH 7,4 y 1e-6 M
 

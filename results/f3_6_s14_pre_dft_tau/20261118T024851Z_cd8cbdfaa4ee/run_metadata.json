@@ -1797,7 +1797,7 @@
     "unlabeled": 0
   },
   "folds_empty_after_exclusion": 0,
-  "git_commit": "dacdfc9f22591115d59f4028801d84cdf99ada10",
+  "git_commit": "d2d7895ce8a50e048ed9a3a42816f868e07dcd30",
   "git_dirty": false,
   "mp_database_version": "2026.09.28",
   "n_jobs": -1,
@@ -1817,7 +1817,7 @@
   },
   "platform": "Linux-6.18.44-fc-v595-x86_64-with-glibc2.39",
   "python_version": "3.12.3",
-  "resumed_from_commit": "dacdfc9f22591115d59f4028801d84cdf99ada10",
+  "resumed_from_commit": "d2d7895ce8a50e048ed9a3a42816f868e07dcd30",
   "seeds": [
     0,
     1,

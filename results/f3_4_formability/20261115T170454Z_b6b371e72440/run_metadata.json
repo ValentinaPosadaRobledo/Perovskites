@@ -189,7 +189,7 @@
   "cpu": "x86_64",
   "cpu_count": 4,
   "dev_mode": false,
-  "git_commit": "d662b6529a616358be0bfb46177f54b849474cf6",
+  "git_commit": "9b677496f105e31e53ea31218b1325e4ca60687c",
   "git_dirty": false,
   "mp_database_version": "2026.09.28",
   "n_jobs": -1,

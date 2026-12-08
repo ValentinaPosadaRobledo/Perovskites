@@ -3386,7 +3386,7 @@
   "cpu": "x86_64",
   "cpu_count": 4,
   "dev_mode": false,
-  "git_commit": "3c24acf72ce9748e2abd2d24d5d3e3e9e15a518a",
+  "git_commit": "bb5d404dd8b299e640c915bc54a57fc429fa64e5",
   "git_dirty": false,
   "mp_database_version": "2026.09.28",
   "n_jobs": -1,
@@ -3406,7 +3406,7 @@
   },
   "platform": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
   "python_version": "3.12.3",
-  "resumed_from_commit": "3c24acf72ce9748e2abd2d24d5d3e3e9e15a518a",
+  "resumed_from_commit": "bb5d404dd8b299e640c915bc54a57fc429fa64e5",
   "seeds": [
     0,
     1,

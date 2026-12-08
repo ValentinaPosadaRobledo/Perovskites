@@ -1,7 +1,7 @@
 # Informe F3.4: validación de formabilidad
 
-> Generado por `scripts/report_f3_4.py` (commit `1197718`) a partir de
-> `results/f3_4_formability/20261115T170454Z_b6b371e72440` (corrida con el commit `d662b65`; semillas [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; 8 min).
+> Generado por `scripts/report_f3_4.py` (commit `f338ca4`) a partir de
+> `results/f3_4_formability/20261115T170454Z_b6b371e72440` (corrida con el commit `9b67749`; semillas [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; 8 min).
 > No editar a mano. Configuración: `configs/experiments/f3_4_formability.yaml`. Solo `train_pool`.
 
 ## 1. Qué se mide

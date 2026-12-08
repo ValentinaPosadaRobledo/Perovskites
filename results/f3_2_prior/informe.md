@@ -1,7 +1,7 @@
 # Informe F3.2: prior de clase π
 
-> Generado por `scripts/report_f3_2.py` (commit `9d2608f`) a partir de
-> `results/f3_2_prior/20261115T170049Z_19f79970b85a` (corrida con el commit `60fabb5`; semillas [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; 103 s).
+> Generado por `scripts/report_f3_2.py` (commit `d8e05f4`) a partir de
+> `results/f3_2_prior/20261115T170049Z_19f79970b85a` (corrida con el commit `4883caf`; semillas [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; 103 s).
 > No editar a mano. Configuración: `configs/experiments/f3_2_prior.yaml`. Solo `train_pool`.
 
 ## 1. Qué se mide

@@ -1,6 +1,6 @@
 # Informe F1.4: validación manual de la identificación de perovskitas
 
-> Generado por `scripts/report_f1_4.py` (commit `1cb0383`).
+> Generado por `scripts/report_f1_4.py` (commit `1eea4d6`).
 > No editar a mano. Revisora: Valentina Posada (2026-11-13). Casos: 59.
 
 ## 1. Concordancia

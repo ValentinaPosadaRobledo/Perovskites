@@ -1,6 +1,6 @@
 # Informe F1.2: datos externos y su cruce con MP
 
-> Generado por `scripts/report_f1_2.py` (commit `13fbe30`).
+> Generado por `scripts/report_f1_2.py` (commit `c9ffd84`).
 > No editar a mano. MP 2026.09.28. Cifras en `summary.json`.
 
 ## 1. Gu et al. (2022), Zenodo 6348981

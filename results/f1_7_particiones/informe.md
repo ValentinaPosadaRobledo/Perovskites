@@ -1,6 +1,6 @@
 # Informe F1.7: particiones
 
-> Generado por `scripts/report_f1_7.py` (commit `a347eb5`).
+> Generado por `scripts/report_f1_7.py` (commit `6e68414`).
 > No editar a mano. **Pool: train_pool (definitivo, tras congelar el holdout): 924 composiciones, 193 P.**
 > Las particiones definitivas usan solo `train_pool` (regla 2.1.5); están en
 > `data/splits/folds.parquet`, con su hash en `HASHES.json`.

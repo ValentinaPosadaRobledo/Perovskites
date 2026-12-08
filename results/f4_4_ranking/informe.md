@@ -1,6 +1,6 @@
 # F4.4 — Ranking de las composiciones no etiquetadas
 
-Corrida `20261207T231611Z_3ece4b72ef0b` (código `342706e`, árbol limpio), a partir de los
+Corrida `20261207T231611Z_3ece4b72ef0b` (código `a1c8865`, árbol limpio), a partir de los
 `raw/` de F3.3 (`20261119T211824Z_aacd15c3f6dd`, 10 semillas). Configuración:
 `configs/experiments/f4_4_ranking.yaml`. Descriptivo; no es una prueba de hipótesis.
 

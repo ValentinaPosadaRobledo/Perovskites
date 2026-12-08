@@ -1,6 +1,6 @@
 # Informe F3.5, S2: fuga entre polimorfos en la partición de Gu et al. (2022)
 
-> Generado por `scripts/report_f3_5_s2.py` (commit `56d418b`). No editar a mano.
+> Generado por `scripts/report_f3_5_s2.py` (commit `79aeeff`). No editar a mano.
 > Modelos terminados en las dos variantes: 100 de 100. Secundario (§10b), no confirmatorio.
 
 ## Diseño

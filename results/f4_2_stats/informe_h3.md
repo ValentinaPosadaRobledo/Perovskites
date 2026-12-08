@@ -1,6 +1,6 @@
 # F4.2: H3 — grafo de Gu et al. frente al PU composicional
 
-Entradas: grafo `results/f3_5_gu/h3/20261130T222306Z_utp_rtx4090`, PU `results/f3_3_pu/20261119T211824Z_aacd15c3f6dd`, líneas base `results/f2_4_baselines/20261119T211726Z_131d75672dea`; semillas 0–9; bootstrap jerárquico B = 10000, semilla 20261113; commit `5d76ef2`. Criterio A: 780 composiciones; S3: 924.
+Entradas: grafo `results/f3_5_gu/h3/20261130T222306Z_utp_rtx4090`, PU `results/f3_3_pu/20261119T211824Z_aacd15c3f6dd`, líneas base `results/f2_4_baselines/20261119T211726Z_131d75672dea`; semillas 0–9; bootstrap jerárquico B = 10000, semilla 20261113; commit `c502a7e`. Criterio A: 780 composiciones; S3: 924.
 
 ## H3 (criterio A, confirmatorio)
 

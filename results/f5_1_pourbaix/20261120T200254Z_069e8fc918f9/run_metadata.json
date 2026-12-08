@@ -35,7 +35,7 @@
     "pourbaix_download": {
       "dir": "data/raw/pourbaix",
       "emmet_core_version": "0.88.3",
-      "git_commit": "cd2e703a08bc5d8215a1dda62a00a321b52aee08",
+      "git_commit": "da07ba812ff9138c96e372aae25bcf2e55cf4a99",
       "git_dirty": false,
       "ion_reference": {
         "fields": [
@@ -81,7 +81,7 @@
   },
   "cpu": "x86_64",
   "cpu_count": 4,
-  "git_commit": "0f8e925ba25381ec5bfe140cadb39e888af8c520",
+  "git_commit": "0a42488d28c3e7515d05fd40dfc1589a199d57e8",
   "git_dirty": false,
   "mp_database_version": "2026.09.28",
   "n_jobs": -1,

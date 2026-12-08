@@ -1,6 +1,6 @@
 # Informe F1.5: etiquetas por composición
 
-> Generado por `scripts/report_f1_5.py` (commit `1d11732`).
+> Generado por `scripts/report_f1_5.py` (commit `ed3d1ce`).
 > No editar a mano. Tabla completa: `labels.csv`.
 
 ## 1. Deduplicación estructural (StructureMatcher, dentro de cada composición)

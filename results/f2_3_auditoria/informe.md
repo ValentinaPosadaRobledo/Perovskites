@@ -1,6 +1,6 @@
 # Informe F2.3: auditoría de features
 
-> Generado por `scripts/report_f2_3.py` (commit `1b23e0b`).
+> Generado por `scripts/report_f2_3.py` (commit `eb2d32b`).
 > No editar a mano. Especificación: `configs/feature_audit.yaml`. Cifras sobre `train_pool`
 > (924 composiciones, 193 P); el holdout no se toca.
 

@@ -1,6 +1,6 @@
 # Informe F1.3: identificación de perovskitas por conectividad
 
-> Generado por `scripts/report_f1_3.py` (commit `a2f0a73`).
+> Generado por `scripts/report_f1_3.py` (commit `1b9bf17`).
 > No editar a mano. Cifras en `summary.json`; casos límite en `borderline.csv`.
 
 ## 1. Criterio aplicado (regla 2.1.1 de CLAUDE.md, decisiones del 2026-11-13)

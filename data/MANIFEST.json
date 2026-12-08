@@ -1,6 +1,6 @@
 {
   "description": "Registro de los datos crudos (data/raw/, no versionados): versión de la base de datos de MP (MPRester().db_version), versiones de paquetes, commit del código que descargó, fecha, parámetros de la consulta y SHA-256 de cada archivo.",
-  "git_commit": "6218285f0f5d31197fbca529570eeb02b618aa01",
+  "git_commit": "0156adad7396f2fe9b719ce12eedc6f0874fc65c",
   "git_dirty": false,
   "mp_database_version": "2026.09.28",
   "mp_api_version": "0.47.2",
@@ -79,7 +79,7 @@
     "emmet_core_version": "0.88.3",
     "pymatgen_version": "2026.10.24",
     "query_date_utc": "2026-11-20T19:07:47+00:00",
-    "git_commit": "cd2e703a08bc5d8215a1dda62a00a321b52aee08",
+    "git_commit": "da07ba812ff9138c96e372aae25bcf2e55cf4a99",
     "git_dirty": false,
     "solid_compat": "MaterialsProject2020Compatibility",
     "thermo_types": [

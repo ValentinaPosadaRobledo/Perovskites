@@ -166,7 +166,7 @@
   "config_hash": "00a61daabfdf",
   "cpu": "x86_64",
   "cpu_count": 4,
-  "git_commit": "922443b5de2f3143c4b42353b15a6fbd59626b00",
+  "git_commit": "9fb3d6afc93c67cd3bc5a37b2a68e66f9c1fe06e",
   "git_dirty": false,
   "mp_database_version": "2026.09.28",
   "n_jobs": -1,

@@ -1,7 +1,7 @@
 <!--
 Tesis de maestría — Capítulo 4 (borrador, F6.4): Resultados. Por ahora solo la sección de H3
 (completada el 2026-12-07); las demás se traducen y amplían desde paper/manuscript/03_results.md.
-Cifras de results/f4_2_stats/informe_h3.md (commit b8f606f). Figuras: versiones *_es.
+Cifras de results/f4_2_stats/informe_h3.md (commit 3fec784). Figuras: versiones *_es.
 -->
 
 # Capítulo 4. Resultados

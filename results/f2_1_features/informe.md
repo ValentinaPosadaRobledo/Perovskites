@@ -1,6 +1,6 @@
 # Informe F2.1: features `pre_dft`
 
-> Generado por `scripts/report_f2_1.py` (commit `03bf247`).
+> Generado por `scripts/report_f2_1.py` (commit `318504a`).
 > No editar a mano. Cifras de P y U solo sobre `train_pool` (924 composiciones,
 > 193 P); el holdout no se toca.
 

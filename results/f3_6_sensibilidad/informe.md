@@ -1,6 +1,6 @@
 # Informe F3.6: análisis de sensibilidad (pareado frente a F3.3)
 
-> Generado por `scripts/report_f3_6.py` (commit `8fa9fd3`). No editar a mano.
+> Generado por `scripts/report_f3_6.py` (commit `cf3595f`). No editar a mano.
 > Referencia: `results/f3_3_pu/20261119T211824Z_aacd15c3f6dd` (F3.3) y τ de `results/f2_4_baselines/20261119T211726Z_131d75672dea` (F2.4). Solo `train_pool`.
 
 ## Qué se compara
@@ -20,7 +20,7 @@
 
 ### 1. Sin alta presión ni metaestables
 
-`results/f3_6_s01_high_pressure/20261115T184333Z_d1028b6ddf1d` (commit `429f098`, 10 semillas, 91 min en el último tramo). Excluidas: 9 P y 0 U; folds vacíos tras la exclusión: 0.
+`results/f3_6_s01_high_pressure/20261115T184333Z_d1028b6ddf1d` (commit `164fd69`, 10 semillas, 91 min en el último tramo). Excluidas: 9 P y 0 U; folds vacíos tras la exclusión: 0.
 
 **PU pre_dft** (`pu_pre_dft` frente a `pu_pre_dft` de F3.3):
 
@@ -36,7 +36,7 @@
 
 ### 2. Sin estados de oxidación ambiguos
 
-`results/f3_6_s02_ambiguous_oxidation/20261115T221528Z_49646ae78eac` (commit `afa8a2c`, 10 semillas, 84 min en el último tramo). Excluidas: 13 P y 0 U; folds vacíos tras la exclusión: 0.
+`results/f3_6_s02_ambiguous_oxidation/20261115T221528Z_49646ae78eac` (commit `a3f2a22`, 10 semillas, 84 min en el último tramo). Excluidas: 13 P y 0 U; folds vacíos tras la exclusión: 0.
 
 **PU pre_dft** (`pu_pre_dft` frente a `pu_pre_dft` de F3.3):
 
@@ -52,7 +52,7 @@
 
 ### 4. r2SCAN frente a GGA en `post_dft` (173 composiciones; descriptiva)
 
-`results/f3_6_s04_r2scan/20261118T120204Z_51570e4c46d7` (commit `54ade43`, 10 semillas, 98 min en el último tramo). Excluidas: 67 P y 684 U; folds vacíos tras la exclusión: 400.
+`results/f3_6_s04_r2scan/20261118T120204Z_51570e4c46d7` (commit `94d7e71`, 10 semillas, 98 min en el último tramo). Excluidas: 67 P y 684 U; folds vacíos tras la exclusión: 400.
 
 **post_dft r2SCAN frente a GGA** (`pu_post_dft_r2scan` frente a `pu_post_dft` de esta corrida):
 
@@ -68,7 +68,7 @@
 
 ### 5. Ángulo B–O–B mínimo de 140°
 
-`results/f3_6_s05_angle140/20261117T190139Z_dbd8a4c70fc6` (commit `b8a2b4b`, 10 semillas, 100 min en el último tramo). Excluidas: 15 P y 0 U; folds vacíos tras la exclusión: 0.
+`results/f3_6_s05_angle140/20261117T190139Z_dbd8a4c70fc6` (commit `b8d0400`, 10 semillas, 100 min en el último tramo). Excluidas: 15 P y 0 U; folds vacíos tras la exclusión: 0.
 
 **PU pre_dft** (`pu_pre_dft` frente a `pu_pre_dft` de F3.3):
 
@@ -84,7 +84,7 @@
 
 ### 6. `loeo_B` sin fusionar grupos pequeños
 
-`results/f3_6_s06_loeo_B_unmerged/20261118T093224Z_711a869c84c2` (commit `d1100e0`, 10 semillas, 29 min en el último tramo). Excluidas: 0 P y 0 U; folds vacíos tras la exclusión: 0.
+`results/f3_6_s06_loeo_B_unmerged/20261118T093224Z_711a869c84c2` (commit `7231e85`, 10 semillas, 29 min en el último tramo). Excluidas: 0 P y 0 U; folds vacíos tras la exclusión: 0.
 
 **PU pre_dft** (`pu_pre_dft` frente a `pu_pre_dft` de F3.3):
 
@@ -94,7 +94,7 @@
 
 ### 8. Recall nominal 0,80 y 0,95
 
-`results/f3_6_s08_recall/20261117T145342Z_61120c8a1806` (commit `3e6911c`, 10 semillas, 8 min en el último tramo). Excluidas: 0 P y 0 U; folds vacíos tras la exclusión: 0.
+`results/f3_6_s08_recall/20261117T145342Z_61120c8a1806` (commit `03b1e49`, 10 semillas, 8 min en el último tramo). Excluidas: 0 P y 0 U; folds vacíos tras la exclusión: 0.
 
 **recall 0,80** (`pu_pre_dft@r080` frente a `pu_pre_dft` de F3.3):
 
@@ -134,7 +134,7 @@
 
 ### 11. Solo U con balance de carga
 
-`results/f3_6_s11_charge_balanced_u/20261116T014025Z_76ce3fe7ee89` (commit `42647f9`, 10 semillas, 90 min en el último tramo). Excluidas: 0 P y 289 U; folds vacíos tras la exclusión: 10.
+`results/f3_6_s11_charge_balanced_u/20261116T014025Z_76ce3fe7ee89` (commit `3e2c28d`, 10 semillas, 90 min en el último tramo). Excluidas: 0 P y 289 U; folds vacíos tras la exclusión: 10.
 
 **PU pre_dft** (`pu_pre_dft` frente a `pu_pre_dft` de F3.3):
 
@@ -150,7 +150,7 @@
 
 ### 12. Sitios A/B por tamaño en `loeo_A` y `loeo_B`
 
-`results/f3_6_s12_sites_by_size/20261118T063122Z_9a172377b989` (commit `a32271c`, 10 semillas, 61 min en el último tramo). Excluidas: 0 P y 0 U; folds vacíos tras la exclusión: 0.
+`results/f3_6_s12_sites_by_size/20261118T063122Z_9a172377b989` (commit `f95b199`, 10 semillas, 61 min en el último tramo). Excluidas: 0 P y 0 U; folds vacíos tras la exclusión: 0.
 
 **PU pre_dft** (`pu_pre_dft` frente a `pu_pre_dft` de F3.3):
 
@@ -161,7 +161,7 @@
 
 ### 13. Ambiguas como positivas (folds nuevos)
 
-`results/f3_6_s13_ambiguous_as_positive/20261117T224258Z_0b509e3dc698` (commit `073ad0b`, 10 semillas, 96 min en el último tramo). Excluidas: 0 P y 0 U; folds vacíos tras la exclusión: 0.
+`results/f3_6_s13_ambiguous_as_positive/20261117T224258Z_0b509e3dc698` (commit `5706612`, 10 semillas, 96 min en el último tramo). Excluidas: 0 P y 0 U; folds vacíos tras la exclusión: 0.
 
 **PU pre_dft** (`pu_pre_dft` frente a `pu_pre_dft` de F3.3):
 
@@ -187,7 +187,7 @@ Ambiguas añadidas como positivas (sin referencia en F3.3):
 
 ### 14. `pre_dft_tau` (+ τ)
 
-`results/f3_6_s14_pre_dft_tau/20261118T024851Z_cd8cbdfaa4ee` (commit `dacdfc9`, 10 semillas, 22 min en el último tramo). Excluidas: 0 P y 0 U; folds vacíos tras la exclusión: 0.
+`results/f3_6_s14_pre_dft_tau/20261118T024851Z_cd8cbdfaa4ee` (commit `d2d7895`, 10 semillas, 22 min en el último tramo). Excluidas: 0 P y 0 U; folds vacíos tras la exclusión: 0.
 
 **todas (τ in-sample en la TableS1)** (`pu_pre_dft_tau` frente a `pu_pre_dft` de F3.3):
 
