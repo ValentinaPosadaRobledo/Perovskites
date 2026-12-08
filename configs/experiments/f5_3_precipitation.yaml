@@ -1,0 +1,37 @@
+# F5.3, parte opcional (tesis, OE4 exploratorio): "hull extendido" con fosfatos y carbonatos.
+# La autora confirmó la descarga de MP el 2026-12-07. Método decidido el 2026-12-08 (bitácora):
+# diagrama de Pourbaix {A, X} (X = P o C) con X en exceso, el catión A a la concentración de
+# F5.1 y X a la del plasma; fuerza impulsora de precipitación por átomo de A = energía del
+# estado estable menos la del estable sin sólidos A–X. Contraste con los Ksp experimentales
+# de CaCO3, SrCO3 y BaCO3. Determinista: no usa semillas.
+
+name: f5_3_precipitation
+description: >-
+  ¿Retiran el fosfato (1 mM) o el carbonato (25 mM) del plasma el catión A lixiviado como un
+  sólido A–P–O o A–C–O? Pourbaix de dos metales con X en exceso, en la ventana fisiológica de
+  F5.1, y contraste con productos de solubilidad experimentales.
+roadmap_task: F5.3
+hypotheses: [exploratorio]
+
+inputs:
+  pourbaix_experiment: f5_1_pourbaix          # de aquí salen los elementos A y las condiciones
+  pourbaix_config: configs/experiments/f5_1_pourbaix.yaml
+  leaching_table: results/f5_3_lixiviacion/leaching.csv
+
+download:
+  raw_subdir: pourbaix/precipitation          # data/raw/pourbaix/precipitation/ (no versionado)
+  solid_compat: MaterialsProject2020Compatibility
+
+anions:                                       # concentración total en plasma (M)
+  P: 1.0e-3                                   # fosfato inorgánico, ~1 mM
+  C: 2.5e-2                                   # bicarbonato, ~25 mM
+excess_ratio: 100                             # X:A en el diagrama (resultado independiente con exceso)
+
+benchmark:
+  # Productos de solubilidad a 25 °C (CRC Handbook of Chemistry and Physics, tabla
+  # "Solubility product constants"); verificar contra la edición que se cite en la tesis.
+  carbonates_ksp: {Ca: 3.36e-9, Sr: 5.60e-10, Ba: 2.58e-9}
+  carbonic_pka: [6.35, 10.33]
+
+execution:
+  n_jobs: -1                                  # joblib (loky) sobre sistemas A–X
