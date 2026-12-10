@@ -1,0 +1,7 @@
+{
+  "model": "pu_pre_dft",
+  "interval_low": 0.689,
+  "interval_high": 0.847,
+  "overlaps": true,
+  "position": "solapa"
+}

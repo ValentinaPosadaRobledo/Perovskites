@@ -1,0 +1,2 @@
+model,reference,tpr_model,tpr_reference,delta,ci_low,ci_high,n_positive
+pu_pre_dft,tau_bartel,0.987097,1,-0.0129032,-0.0387097,0,31

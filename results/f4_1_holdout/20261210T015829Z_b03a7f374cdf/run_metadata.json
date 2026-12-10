@@ -1,0 +1,155 @@
+{
+  "config": {
+    "bootstrap": {
+      "n_boot": 10000
+    },
+    "curve_ppr": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "description": "TPR y P(ŷ=1|U) de los modelos finales y las líneas base en el conjunto reservado, con IC por bootstrap jerárquico por elemento B, comparación con τ y ranking de las no etiquetadas.",
+    "expectation": {
+      "cv_interval": [
+        0.689,
+        0.847
+      ],
+      "model": "pu_pre_dft"
+    },
+    "hypotheses": [
+      "descriptivo"
+    ],
+    "inputs": {
+      "final_models_experiment": "f4_1_final_models"
+    },
+    "name": "f4_1_holdout",
+    "report_order": [
+      "pu_pre_dft",
+      "pu_post_dft",
+      "tau_bartel",
+      "t_window_bartel",
+      "ehull_0p05",
+      "ehull_model",
+      "symmetry_model",
+      "charge_balance_icsd",
+      "trivial_random"
+    ],
+    "resolved": {
+      "final_models_run": "results/f4_1_final_models/20261208T010009Z_123e5c7928d0",
+      "final_models_sha256": "416c08bde08e54b0f9fb43b332a691a8574b0fe34b524ec682b1d312103d8ced",
+      "rules": {
+        "charge_balance_icsd": {
+          "input": "charge_balanced_icsd",
+          "kind": "rule",
+          "role": "principal",
+          "rule": {
+            "threshold": 1,
+            "type": "above"
+          },
+          "subset": "all"
+        },
+        "ehull_0p05": {
+          "input": "ehull",
+          "kind": "rule",
+          "role": "principal",
+          "rule": {
+            "threshold": 0.05,
+            "type": "below"
+          },
+          "subset": "post_dft"
+        },
+        "t_window_bartel": {
+          "input": "t",
+          "kind": "rule",
+          "role": "principal",
+          "rule": {
+            "type": "window",
+            "window": [
+              0.825,
+              1.059
+            ]
+          },
+          "subset": "t_defined"
+        },
+        "tau_bartel": {
+          "input": "tau",
+          "kind": "rule",
+          "role": "principal",
+          "rule": {
+            "threshold": 4.18,
+            "type": "below"
+          },
+          "subset": "tau_defined"
+        }
+      }
+    },
+    "roadmap_task": "F4.1",
+    "rules": [
+      "tau_bartel",
+      "t_window_bartel",
+      "ehull_0p05",
+      "charge_balance_icsd"
+    ],
+    "rules_source": "configs/experiments/f2_4_baselines.yaml",
+    "vs_reference": {
+      "model": "pu_pre_dft",
+      "reference": "tau_bartel"
+    }
+  },
+  "config_hash": "b03a7f374cdf",
+  "counts": {
+    "expectation": {
+      "interval_high": 0.847,
+      "interval_low": 0.689,
+      "model": "pu_pre_dft",
+      "overlaps": true,
+      "position": "solapa"
+    },
+    "n_compositions": 126,
+    "n_positive": 33,
+    "n_unlabeled": 93
+  },
+  "cpu": "x86_64",
+  "cpu_count": 4,
+  "git_commit": "1fe80feb78711f2f085139f288867d2be236b450",
+  "git_dirty": false,
+  "mp_database_version": null,
+  "n_jobs": 1,
+  "omp_num_threads": "1",
+  "package_versions": {
+    "emmet-core": "0.88.3",
+    "matminer": "0.10.1",
+    "mp-api": "0.47.2",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "perovskite-pu": "0.1.0",
+    "pymatgen": "2026.10.24",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "shap": "0.54.1"
+  },
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "python_version": "3.12.3",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "status": "completed",
+  "timestamp_utc": "2026-12-10T01:58:29+00:00",
+  "timings": {
+    "total_s": 6.78
+  },
+  "uv_lock_sha256": "d391607ae1e0ac6a1158ea3fac6cf1af494a1b9058b9152f1565023ffe2eff79"
+}
