@@ -1,0 +1,15 @@
+{
+  "commit": "e0c7e39e534f2a7fc1829840f1345cac58fa84b4",
+  "dirty": false,
+  "inputs": [
+    {
+      "path": "results/f4_1_holdout/20261210T015829Z_b03a7f374cdf/curve.csv",
+      "sha256": "dc28162da5e1b877b554f5fa141e319119d4d67adbb51bea8284265697cabc54"
+    },
+    {
+      "path": "results/f4_1_holdout/20261210T015829Z_b03a7f374cdf/tpr_by_element.csv",
+      "sha256": "75b548f06642fe6e7513c10d4c9d21687d3b53e96688e06d62798902f0e62d7f"
+    }
+  ],
+  "note": "F4.1, una sola corrida; curva: media ± DE de 10 semillas; por elemento: punto de operación preregistrado (n de P entre paréntesis)."
+}
