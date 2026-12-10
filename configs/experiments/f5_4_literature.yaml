@@ -1,0 +1,58 @@
+# F5.4 (tesis, OE4 exploratorio): contraste retrospectivo con perovskitas óxido ABO3 de interés
+# biomédico. La autora eligió una búsqueda sistemática (2026-12-07); protocolo fijado el
+# 2026-12-10 (bitácora): 11 consultas fijas en Consensus, cribado automático por fórmula y
+# término biomédico, revisión manual de título y resumen (y de los falsos negativos), y
+# asignación de cada estudio a composiciones ABO3 padre (extremos ≥ 30 % de un sitio).
+# Determinista: no usa semillas.
+
+name: f5_4_literature
+description: >-
+  ¿Qué perovskitas óxido ABO3 se han estudiado para aplicaciones biomédicas, cuáles están en
+  train_pool como P o U y cómo las tratan el modelo PU (F3.3, F4.4) y los filtros de
+  estabilidad acuosa, toxicidad y lixiviación (F5.1–F5.3)?
+roadmap_task: F5.4
+hypotheses: [exploratorio]
+
+search:
+  engine: "Consensus (Semantic Scholar, OpenAlex, PubMed), plan gratuito, primera página"
+  date: "2026-12-10"
+  raw_dir: data/raw/literature/f5_4     # salidas crudas: no se versionan (resúmenes con derechos)
+  queries:
+    - {id: Q01, page_size: 100, query: "ABO3 perovskite oxide nanoparticles biomedical applications"}
+    - {id: Q02, page_size: 50, query: "piezoelectric perovskite barium titanate potassium sodium niobate scaffold bone tissue engineering"}
+    - {id: Q03, page_size: 50, query: "perovskite oxide nanoparticles cancer therapy hyperthermia photothermal photodynamic"}
+    - {id: Q04, page_size: 50, query: "strontium titanate calcium titanate coating titanium implant osteogenesis biocompatibility"}
+    - {id: Q05, page_size: 50, query: "lanthanum strontium manganite perovskite nanoparticles magnetic hyperthermia"}
+    - {id: Q06, page_size: 50, query: "perovskite oxide nanoparticles antibacterial activity"}
+    - {id: Q07, page_size: 50, query: "rare earth perovskite oxide nanoparticles bioimaging MRI contrast agent scintillator X-ray"}
+    - {id: Q08, page_size: 50, query: "bismuth ferrite BiFeO3 nanoparticles biomedical cytotoxicity"}
+    - {id: Q09, page_size: 50, query: "perovskite oxide cytotoxicity biocompatibility in vitro cell viability"}
+    - {id: Q10, page_size: 50, query: "perovskite oxide nanozyme sonodynamic piezocatalytic tumor therapy"}
+    - {id: Q11, page_size: 50, query: "perovskite oxide nanoparticles drug delivery biosafety in vivo"}
+
+screening:
+  decisions: data/literature/f5_4_decisiones.csv   # etapa 2, manual y versionada
+  # Criterios de inclusión: óxido ABO3 (o solución sólida o dopado con padre ABO3 simple) como
+  # material activo, solo o en un compuesto o recubrimiento; aplicación biomédica (hueso e
+  # implantes, hipertermia, terapia tumoral, antibacteriano, imagen, toxicidad, fármacos).
+  # Exclusión: REV (revisión), NO_BIO (sin aplicación biomédica; incluye sensores ex vivo),
+  # NO_ABO3 (el material no es un óxido ABO3), COMPLEJA (orden en A o B sin padre ABO3
+  # simple), SIN_COMPOSICION (el resumen no da la composición).
+
+# Elementos B del conjunto reservado, tomados del texto del preregistro (§5), no del archivo.
+reserved_b_elements: [Mn, Mo, Pd, Zr, Np, Th, Bi, Ge]
+
+inputs:
+  train_pool: data/processed/train_pool.parquet   # nunca el conjunto reservado
+  # Etiquetas de F1.5, solo para explicar las padre ausentes de train_pool; antes de buscar se
+  # descartan todas las filas con un elemento reservado (literature.outside_pool_labels).
+  labels: data/interim/f1_5_labels.parquet
+  score_experiment: f3_3_pu          # puntuación fuera de fold (10 semillas)
+  score_model: pu_pre_dft
+  ranking_experiment: f4_4_ranking
+  pourbaix_experiment: f5_1_pourbaix
+  pareto_experiment: f5_2_pareto
+  precipitation_experiment: f5_3_precipitation
+  leaching_table: results/f5_3_lixiviacion/leaching.csv
+
+conditions: {pH: [7.4, 5.0], ion_conc_M: 1.0e-6}
