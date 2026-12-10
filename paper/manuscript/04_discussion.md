@@ -153,3 +153,13 @@ much of it reflects the provenance of the input structures. None of these conclu
 follow from random cross-validation alone. Evaluations of synthesisability models should use
 composition-level labels, extrapolation-checked group splits, comparisons at equal positive
 rates, and provenance controls for structure-based models.
+
+## Use of AI assistants
+
+The authors used Claude Code (Anthropic), an AI coding assistant, to help write and test the
+analysis code, draft documentation and text, and check the reported numbers against the result
+files. All analysis decisions, the preregistration, the interpretation of the results and the
+final text were made, reviewed and approved by the authors, who take full responsibility for the
+content. The assistant is not an author. The code, derived data, results and frozen
+preregistration are in the project repository (https://github.com/ValentinaPosadaRobledo/perovskites);
+structures derived from the ICSD are not redistributed.

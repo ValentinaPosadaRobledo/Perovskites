@@ -165,7 +165,8 @@ al. (2022). **No** se propone un algoritmo nuevo.
     `Co-authored-by: Delany Ramírez del Río <delram@utp.edu.co>` (coautores humanos; siguen
     prohibidos los trailers de IA).
 - **Publicación** *(modificada el 2026-12-10 a petición de la autora; ver bitácora)*: sin archivo
-  en Zenodo ni en otros repositorios de datos; el código y los datos derivados quedan en GitHub.
+  en Zenodo ni en otros repositorios de datos y sin envío a *Digital Discovery*; el artículo queda
+  como borrador terminado y el código y los datos derivados, en GitHub.
   Declarar el uso de asistentes de IA (Claude Code) según la política de la revista; la IA
   no figura como autora.
 

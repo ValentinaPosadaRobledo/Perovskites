@@ -174,7 +174,7 @@ positive.
 
 Of the 93 held-out unlabelled compositions, 14 exceed the threshold in all ten seeds; the
 highest-ranked are NdZrO₃, CdZrO₃, NaMoO₃, KNpO₃, EuMoO₃ and PbMoO₃. The full ranking is
-released with the data as a list of candidates, not as predictions validated by the test set.
+kept in the project repository as a list of candidates, not as predictions validated by the test set.
 
 <!--
 Figuras y tablas (paper/figures, paper/tables; versiones _es para la tesis), numeradas por orden de

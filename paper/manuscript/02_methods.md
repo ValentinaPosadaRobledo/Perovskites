@@ -275,7 +275,7 @@ Holm correction.
 - The preregistration was planned for deposit on OSF. It was instead frozen as a git
   tag and public GitHub release (`preregistro-v1`, 10 December 2026, 01:57 UTC) of the project
   repository, before the test set was unlocked; the frozen text and its PDF are archived with
-  the code (see Data availability).
+  the code in the project repository.
 - On 10 December 2026, before the external evaluation, a file-inspection command printed the
   header and two rows of the frozen test-set file (two unlabelled compositions with B = Mn and
   Pd). The final models, thresholds and hashes had already been committed and were not changed;

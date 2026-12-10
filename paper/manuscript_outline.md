@@ -129,7 +129,7 @@ Cada figura y tabla se genera con un script de `paper/scripts/` a partir de `res
 - Desviaciones del preregistro.
 - **Alimentan:** F4.1–F4.4.
 
-## 6. Disponibilidad de datos y código; declaración de uso de IA
+## 6. Declaración de uso de IA (al final de la Discusión; sin sección de disponibilidad ni envío a revista: decisión de la autora, 2026-12-10)
 - Código y datos derivados en el repositorio de GitHub (sin Zenodo: decisión de la autora, 2026-12-10); restricciones de licencia de ICSD.
 - Declaración de uso de Claude Code según la política de la revista (la IA no es autora).
 - **Alimentan:** F6.3.
