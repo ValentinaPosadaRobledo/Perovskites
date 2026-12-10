@@ -73,13 +73,18 @@ disolución** los cationes liberados y cambiar el balance de la descomposición.
   lo que puede reducir el ion libre pero también es el mecanismo de toxicidad descrito. El
   pretratamiento con fosfato a pH neutro evita esa biotransformación [Li et al., 2014], una
   posible estrategia de diseño.
+  El cálculo con el hull extendido (abajo) lo confirma: a 1 µM, ErPO₄ y TbPO₄ son estables a los
+  tres pH, con fuerzas impulsoras de −0,24 a −0,64 eV por átomo de A.
 - **Alcalinotérreos (Ca²⁺, Sr²⁺; CaHfO₃ y SrTiO₃).** El Sr²⁺ liberado desde vidrios bioactivos
   sustituye al Ca²⁺ y participa en la formación de una capa de apatita en fluido corporal
   simulado [Lao et al., 2009; Fredholm et al., 2011]. En este caso la lixiviación del sitio A
   no es necesariamente un defecto: el Sr²⁺ estimula la formación de hueso [Fredholm et al.,
   2011], y SrTiO₃ se ha propuesto como biomaterial por eso [Sahoo et al., 2019]. La
-  precipitación de carbonatos (CaCO₃, SrCO₃) es plausible a las concentraciones de bicarbonato
-  del plasma, pero no se ha cuantificado aquí *(falta una referencia específica)*.
+  precipitación de carbonatos (CaCO₃, SrCO₃) **no** se sostiene a las concentraciones de
+  lixiviación: con 1 µM de catión y 25 mM de carbonato total a pH 7,4, la disolución está
+  subsaturada según los Ksp experimentales (ΔG ≈ +0,08 a +0,12 eV por átomo de A). DFT predice lo
+  contrario, por un error sistemático de unos 0,15 eV (abajo). Tampoco precipita fosfato de
+  calcio a 1 µM; la formación de apatita requiere Ca²⁺ milimolar y nucleación en superficie.
 - **Vanadato (EuVO₃).** EuVO₃ es la única del frente que libera también el sitio B, como VO₃⁻
   (V⁵⁺). El vanadato es un análogo estructural del fosfato y compite con él en quinasas y
   fosfatasas [Sharfalddin et al., 2022]; los compuestos inorgánicos de vanadio son citotóxicos,
@@ -88,6 +93,27 @@ disolución** los cationes liberados y cambiar el balance de la descomposición.
   toxicidad preregistrado (Pb, Ba²⁺, Cr⁶⁺, Co, Ni, Cd, Tl); para un uso biomédico, EuVO₃
   debería marcarse o, al menos, discutirse aparte.
 
+### Cuantificación: hull extendido con fosfato y carbonato
+
+Se repitió el diagrama de Pourbaix de cada catión A con fosfato (1 mM) o carbonato (25 mM)
+[`results/f5_3_precipitation/informe.md`]. Se usaron las mismas condiciones de F5.1 y se
+comparó con el mismo diagrama sin los sólidos A–anión. Resultados a pH 7,4 y 1 µM:
+
+- El **fosfato** recaptura 18 de los 61 cationes A: lantánidos, Y, Sc, Bi, Al, Fe y Ta. No
+  recaptura Ca, Sr, Ba ni Mg.
+- Entre las P que liberan A, el **58 %** quedaría retirado como fosfato. Contando el carbonato
+  sin los alcalinotérreos, el **63 %**. En las U, el 28 % y el 36 %.
+- En el frente de F5.2:
+  - ErAlO₃ y TbGaO₃: su Ln³⁺ precipita como LnPO₄;
+  - LuAlO₃: el Lu³⁺ liberado a pH ácido precipita como LuPO₄;
+  - EuVO₃: recaptura el Eu, pero no el vanadato;
+  - CaHfO₃: el Ca²⁺ sigue disuelto.
+- El **carbonato** de DFT se contrastó con los Ksp de CaCO₃, SrCO₃ y BaCO₃. DFT favorece la
+  precipitación unos 0,15 eV por átomo de A más que el experimento, y predice carbonatos
+  donde la disolución está subsaturada. Por eso la recaptura por carbonato de los
+  alcalinotérreos se trata como artefacto, y la del resto de los cationes como de baja
+  confianza.
+
 ## 4. Limitaciones
 
 1. **Equilibrio, no cinética**: no hay velocidades de disolución ni capas pasivantes
@@ -95,9 +121,9 @@ disolución** los cationes liberados y cambiar el balance de la descomposición.
 2. **Circularidad con el hull**: ΔG_pbx sigue a la E_hull de la propia entrada (Spearman 0,83),
    y la diferencia entre P y U arrastra la circularidad del hull de MP (bitácora del
    2026-11-20).
-3. **Sin fosfato ni carbonato** en los diagramas (sección 3). La opción "hull extendido con
-   fosfatos y carbonatos" del plan (F5.3) cuantificaría este efecto, pero requiere otra
-   descarga de MP.
+3. **Fosfato y carbonato solo por separado** y en equilibrio (sección 3). No se modela la
+   competencia entre aniones ni la sobresaturación metaestable. El carbonato de DFT tiene un
+   error de unos −0,15 eV por átomo de A frente a los Ksp experimentales.
 4. **Datos de iones** de MPContribs (`ion_ref_data`), con energías experimentales de distintas
    fuentes; **una sola funcional** (GGA/GGA+U), aunque r2SCAN mejora las energías de los
    diagramas de Pourbaix [Wang et al., 2020].
