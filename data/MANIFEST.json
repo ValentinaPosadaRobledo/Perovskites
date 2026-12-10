@@ -1026,5 +1026,24 @@
       "Zr-C.json.gz": "1913a5284149a5eed95658b1ece719b2a5ef316aceaf133035ae7d742f0ea966",
       "Zr-P.json.gz": "ba47e04f712c0d2446b2bbf8c074f0b64a3a8286da04c1e82311ef8fa3816b7e"
     }
+  },
+  "literature_f5_4": {
+    "dir": "data/raw/literature/f5_4",
+    "engine": "Consensus (Semantic Scholar, OpenAlex, PubMed), plan gratuito, primera página",
+    "search_date": "2026-12-10",
+    "ingest_date_utc": "2026-12-10T00:32:49+00:00",
+    "files": {
+      "Q01.json": "630f8722496986bce15475a9d7498c0a83679e7b9f42a1431beb509acdada591",
+      "Q02.json": "366ecc2125015ca0821555e051118d728083049b75f6c582428dbdd8b1e062de",
+      "Q03.json": "0822ed53473e36180193c8c34ed24668bf591cf9397cbc684c275c3c4ed6f992",
+      "Q04.json": "8609de243001369469b92864ac26cb53e193c73edc8e3b3d44d2d227b8b47dfa",
+      "Q05.json": "9d76b1f323fe96d063a361989f039d001c8e2c823c2188eacd01976d2e1bc9b2",
+      "Q06.json": "d87c97df9dfacf0f53dab0ab8191656a56e8685741820b2f42f7d5fd993afdfa",
+      "Q07.json": "99817e55cfada60d449ae199a9d5e650d0f294259a8cd639c07deafd2de30dc0",
+      "Q08.json": "f419fa6911afcddeaa9c4f784fd76cba93180c860c0cda0e6486f6efdff9e4fb",
+      "Q09.json": "986962d637cba66a219920a30e7bca93fd21be12929bba522e5d5bbea628c35e",
+      "Q10.json": "fbd09c0d9f4e93fac89464a171e735bfe4e4b9d40d5b7bbc040d760a3be7410c",
+      "Q11.json": "69f218a8197293fe4df37b69e0f5622c3a7bf87f6d83fa5609f7526a8c60ea74"
+    }
   }
 }
