@@ -1,10 +1,10 @@
 # Preregistro en OSF: resumen para el visto bueno del director
 
 **Para:** Delany Ramírez del Río · **De:** Valentina Posada Robledo y María Paula Rodas Villada
-· **Fecha:** 2026-12-08
+· **Fecha:** 2026-12-08 (actualizado el 2026-12-10)
 
 **Documento que se depositará:** `docs/osf/preregistro_posada_rodas_ramirez_2026.pdf`
-(13 páginas). Se genera desde `docs/preregistro.md` del commit `3b4244f`.
+(13 páginas). Se genera desde `docs/preregistro.md` del commit `fa8495c`.
 
 **Qué se pide:** el visto bueno para depositarlo en OSF. Una vez depositado queda congelado
 con fecha. A partir de ese momento, y solo entonces, se puede abrir **una vez** el conjunto de
@@ -64,6 +64,14 @@ reglas como respaldo. Las demás son:
 - el modelo de grafos entrenado desde cero;
 - el diseño de las comparaciones de Nadeau–Bengio;
 - el propio §5.1.
+- **nueva, del 2026-12-10:** una exposición accidental de dos filas del conjunto reservado.
+
+**Incidente del 2026-12-10 (añadido a la §12; motivo de la nueva versión del PDF).** Al preparar
+F5.4, el asistente de IA ejecutó un comando de consola que mostró la cabecera y las dos primeras
+filas de `holdout_frozen.csv` sin pasar por `load_holdout()`: AcMnO3 y AcPdO3, ambas no
+etiquetadas. No se vio ninguna positiva ni ninguna puntuación. Los modelos finales y sus umbrales
+ya estaban en git desde el 2026-12-08, y el archivo y su SHA-256 no cambian. Se declara por
+transparencia; no cambia el protocolo de §5.1.
 
 ## 4. Puntos que necesitan su decisión
 

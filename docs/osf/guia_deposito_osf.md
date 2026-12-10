@@ -1,7 +1,7 @@
 # Guía para depositar el preregistro en OSF (F4.0)
 
 **Qué se sube:** `docs/osf/preregistro_posada_rodas_ramirez_2026.pdf`, generado desde
-`docs/preregistro.md` en el commit `3b4244f`. Al final del PDF van el commit, el SHA-256 del archivo fuente y el del
+`docs/preregistro.md` en el commit `fa8495c`. Al final del PDF van el commit, el SHA-256 del archivo fuente y el del
 conjunto de prueba reservado.
 
 **Para qué sirve:** OSF congela el documento con fecha y hora. Eso demuestra que las hipótesis,
@@ -43,5 +43,5 @@ Los nombres de los botones pueden cambiar un poco según la versión de OSF.
 > (SHA-256 8eb20162…7e15), que no se ha abierto. Las decisiones confirmatorias (§7–9) se
 > fijaron el 2026-11-13, antes de descargar los datos. Este registro se deposita después de la
 > validación cruzada y antes de abrir el conjunto reservado; las desviaciones están en la §12.
-> Código: repositorio Perovskites, commit 3b4244f.
+> Código: repositorio Perovskites, commit fa8495c.
 > Autores: Valentina Posada Robledo, María Paula Rodas Villada y Delany Ramírez del Río.
