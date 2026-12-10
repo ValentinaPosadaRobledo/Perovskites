@@ -59,6 +59,6 @@ particiones, protocolo, análisis estadístico, componente exploratorio y reprod
 
 ## Capítulo 8. Conclusiones y trabajo futuro — borrador en `cap8_conclusiones.md`
 
-## Anexos
+## Anexos — borrador en `anexos.md`
 - Preregistro y desviaciones; validación manual; reproducibilidad (entorno, semillas,
   versión de MP, hashes); declaración de uso de IA.
