@@ -164,7 +164,8 @@ al. (2022). **No** se propone un algoritmo nuevo.
     `Co-authored-by: María Paula Rodas Villada <paula.rodas1@utp.edu.co>` y
     `Co-authored-by: Delany Ramírez del Río <delram@utp.edu.co>` (coautores humanos; siguen
     prohibidos los trailers de IA).
-- **Publicación:** al cerrar, Zenodo (código + datos derivados redistribuibles) con DOI.
+- **Publicación** *(modificada el 2026-12-10 a petición de la autora; ver bitácora)*: sin archivo
+  en Zenodo ni en otros repositorios de datos; el código y los datos derivados quedan en GitHub.
   Declarar el uso de asistentes de IA (Claude Code) según la política de la revista; la IA
   no figura como autora.
 
