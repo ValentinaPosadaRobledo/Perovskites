@@ -1,0 +1,29 @@
+parent,n_studies,applications,best_evidence,n_in_vivo,year_min,year_max,composition,status,contains_reserved,label_f1_5,cluster_score_mean,family_score_mean,group_system_score_mean,loeo_A_score_mean,loeo_B_score_mean,random_score_mean,temporal_score_mean,cluster_frac_pred,family_frac_pred,group_system_frac_pred,loeo_A_frac_pred,loeo_B_frac_pred,random_frac_pred,temporal_frac_pred,random_rank_of_mean,family_rank_of_mean,random_frac_above_threshold,family_frac_above_threshold,dg_pbx_pH7.4,dg_pbx_pH5.0,toxicity,pareto_rank,on_front,leaching_pH7.4,recaptured_P_pH7.4,leaching_pH5.0,recaptured_P_pH5.0
+LaMnO3,38,hipertermia,in_vivo,6,2005,2025,,B_reservado,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SrMnO3,37,hipertermia,in_vivo,6,2005,2025,,B_reservado,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+CaZrO3,2,toxicidad,in_vitro,0,2009,2011,,B_reservado,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+CaMnO3,1,hipertermia,sin_ensayo,0,2022,2022,,B_reservado,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+KBiO3,1,terapia_tumoral,in_vivo,1,2025,2025,,B_reservado,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PbZrO3,1,toxicidad,in_vitro,0,2009,2009,,B_reservado,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+BaTiO3,40,farmacos; hueso_implante; terapia_tumoral; toxicidad,in_vivo,14,2008,2026,BaTiO3,P,False,,0.9506,0.9449,0.9686,0.872,0.9632,0.9687,,1,1,1,1,1,1,,,,,,0.2096,0.2663,soluble_Ba2+,0,False,only_A,False,only_A,False
+BiFeO3,13,antibacteriano; farmacos; hipertermia; imagen; terapia_tumoral; toxicidad,in_vivo,2,2014,2024,FeBiO3,P,True,,0.2178,0.5728,0.7379,0.4746,0.8201,0.8264,,0.2,1,1,0.2,1,1,,,,,,0.0262,0.1207,,0,False,only_A,True,both,True
+SrTiO3,9,antibacteriano; hueso_implante; terapia_tumoral,in_vivo,4,2014,2026,SrTiO3,P,False,,0.9497,0.9571,0.9822,0.9676,0.9759,0.975,,1,1,1,1,1,1,,,,,,0.1593,0.2161,,0,False,only_A,False,only_A,False
+NaNbO3,8,hueso_implante; terapia_tumoral,in_vivo,4,2017,2026,NaNbO3,P,False,,0.9317,0.8756,0.865,0.9101,0.8446,0.9077,,1,1,1,1,1,1,,,,,,0.121,0.1488,,0,False,both,False,both,False
+CaTiO3,7,hueso_implante; toxicidad,in_vivo,2,2008,2025,CaTiO3,P,False,,0.933,0.9534,0.965,0.9579,0.9703,0.9763,,1,1,1,1,1,1,,,,,,0.1516,0.2083,,0,False,only_A,False,only_A,False
+KNbO3,7,hueso_implante,in_vivo,3,2017,2026,KNbO3,P,False,,0.9384,0.8552,0.8537,0.8855,0.7885,0.8574,,1,1,1,1,0.9,1,,,,,,0.138,0.1658,,0,False,both,False,both,False
+LaFeO3,3,antibacteriano; terapia_tumoral,in_vivo,1,2019,2025,LaFeO3,P,False,,0.9691,0.9423,0.9819,0.9644,0.9613,0.9729,,1,1,1,1,1,1,,,,,,0.1316,0.2828,,0,False,only_A,True,both,False
+GdFeO3,2,antibacteriano; imagen,in_vitro,0,2018,2022,GdFeO3,P,False,,0.8101,0.6531,0.9518,0.9423,0.9021,0.9449,,1,1,1,1,1,1,,,,,,0.1184,0.2696,,0,False,only_A,True,both,True
+SrFeO3,2,antibacteriano,antibacteriano,0,2014,2024,SrFeO3,P,False,,0.9253,0.8792,0.9374,0.9406,0.9329,0.9487,,1,1,1,1,1,1,,,,,,0.4706,0.6218,,0,False,only_A,False,both,False
+CaSnO3,1,toxicidad,in_vitro,0,2011,2011,CaSnO3,P,False,,0.8605,0.3737,0.9325,0.9312,0.878,0.9143,,1,0.3,1,1,1,1,,,,,,0.2055,0.2622,,0,False,only_A,False,only_A,False
+EuFeO3,1,imagen,in_vitro,0,2018,2018,EuFeO3,P,False,,0.8095,0.7186,0.9224,0.9602,0.8905,0.9253,,1,1,1,1,1,1,,,,,,0.1236,0.2748,,0,False,only_A,True,both,True
+LaCoO3,1,antibacteriano,antibacteriano,0,2017,2017,LaCoO3,P,False,,0.9547,0.9361,0.9779,0.9537,0.9677,0.9739,,1,1,1,1,1,1,,,,,,0.3044,0.4636,Co,0,False,both,True,both,False
+LaNiO3,1,toxicidad,in_vitro,0,2021,2021,LaNiO3,P,False,,0.9343,0.8525,0.9363,0.9128,0.9159,0.9441,,1,1,1,1,1,1,,,,,,0.4216,0.5918,Ni,0,False,both,True,both,False
+LaTiO3,1,antibacteriano,antibacteriano,0,2023,2023,LaTiO3,P,False,,0.9362,0.9003,0.9543,0.9384,0.9752,0.9603,,1,1,1,1,1,1,,,,,,0.4823,0.539,,0,False,only_A,True,only_A,False
+MnVO3,1,terapia_tumoral,sin_ensayo,0,2023,2023,MnVO3,P,True,,0.2962,0.232,0.2962,0.05298,0.2625,0.2398,0.3313,0,0,0,0,0,0,0,,,,,0.213,0.213,,0,False,both,False,both,False
+PbTiO3,1,toxicidad,in_vitro,0,2009,2009,TiPbO3,P,False,,0.3592,0.6698,0.8705,0.822,0.8427,0.9019,,0.2,1,1,1,1,1,,,,,,0.09278,0.1351,Pb,0,False,only_A,False,only_A,False
+SrSnO3,1,antibacteriano,antibacteriano,0,2023,2023,SrSnO3,P,False,,0.8839,0.4219,0.9446,0.9284,0.8757,0.9415,,1,0.5,1,1,1,1,,,,,,0.2371,0.2939,,0,False,only_A,False,only_A,False
+TbFeO3,1,imagen,in_vitro,0,2018,2018,TbFeO3,P,False,,0.6653,0.6467,0.9462,0.9534,0.881,0.935,,1,1,1,1,1,1,,,,,,0.05584,0.207,,0,False,only_A,True,both,True
+ZnSnO3,2,antibacteriano; terapia_tumoral,in_vivo,1,2025,2026,,ausente,False,synthesized_non_perovskite,,,,,,,,,,,,,,,,,,,,,,,,,,,
+BiNiO3,1,antibacteriano,antibacteriano,0,2025,2025,,ausente,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+LiNbO3,1,hueso_implante,in_vitro,0,2023,2023,,ausente,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,,,
+LiTaO3,1,hueso_implante,in_vitro,0,2023,2023,,ausente,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,29 @@
+parent,n_studies,applications,best_evidence,n_in_vivo,year_min,year_max
+BaTiO3,40,farmacos; hueso_implante; terapia_tumoral; toxicidad,in_vivo,14,2008,2026
+LaMnO3,38,hipertermia,in_vivo,6,2005,2025
+SrMnO3,37,hipertermia,in_vivo,6,2005,2025
+BiFeO3,13,antibacteriano; farmacos; hipertermia; imagen; terapia_tumoral; toxicidad,in_vivo,2,2014,2024
+SrTiO3,9,antibacteriano; hueso_implante; terapia_tumoral,in_vivo,4,2014,2026
+NaNbO3,8,hueso_implante; terapia_tumoral,in_vivo,4,2017,2026
+CaTiO3,7,hueso_implante; toxicidad,in_vivo,2,2008,2025
+KNbO3,7,hueso_implante,in_vivo,3,2017,2026
+LaFeO3,3,antibacteriano; terapia_tumoral,in_vivo,1,2019,2025
+CaZrO3,2,toxicidad,in_vitro,0,2009,2011
+GdFeO3,2,antibacteriano; imagen,in_vitro,0,2018,2022
+SrFeO3,2,antibacteriano,antibacteriano,0,2014,2024
+ZnSnO3,2,antibacteriano; terapia_tumoral,in_vivo,1,2025,2026
+BiNiO3,1,antibacteriano,antibacteriano,0,2025,2025
+CaMnO3,1,hipertermia,sin_ensayo,0,2022,2022
+CaSnO3,1,toxicidad,in_vitro,0,2011,2011
+EuFeO3,1,imagen,in_vitro,0,2018,2018
+KBiO3,1,terapia_tumoral,in_vivo,1,2025,2025
+LaCoO3,1,antibacteriano,antibacteriano,0,2017,2017
+LaNiO3,1,toxicidad,in_vitro,0,2021,2021
+LaTiO3,1,antibacteriano,antibacteriano,0,2023,2023
+LiNbO3,1,hueso_implante,in_vitro,0,2023,2023
+LiTaO3,1,hueso_implante,in_vitro,0,2023,2023
+MnVO3,1,terapia_tumoral,sin_ensayo,0,2023,2023
+PbTiO3,1,toxicidad,in_vitro,0,2009,2009
+PbZrO3,1,toxicidad,in_vitro,0,2009,2009
+SrSnO3,1,antibacteriano,antibacteriano,0,2023,2023
+TbFeO3,1,imagen,in_vitro,0,2018,2018

@@ -1,0 +1,10 @@
+metric,value
+n_parent_P,18
+n_parent_U,0
+n_parent_B_reservado,6
+n_parent_ausente,4
+n_parent_total,28
+tpr_literature_P_random,0.9444
+tpr_all_P_random,0.8953
+tpr_literature_P_family,0.8778
+tpr_all_P_family,0.6891

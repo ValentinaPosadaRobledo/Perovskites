@@ -1,0 +1,16 @@
+{
+  "records_total": 600,
+  "records_unique": 588,
+  "stage1_pass": 149,
+  "stage1_fail_reviewed": 8,
+  "decisions": {
+    "COMPLEJA": 3,
+    "NO_ABO3": 5,
+    "NO_BIO": 10,
+    "REV": 9,
+    "SIN_COMPOSICION": 4,
+    "excluido_etapa1": 431,
+    "incluido": 126
+  },
+  "included_studies": 126
+}
