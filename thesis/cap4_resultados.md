@@ -107,7 +107,7 @@ clúster van de 5 a 373 composiciones.
 
 Con las estructuras perovskita de Materials Project, el modelo de grafos recupera el 93,5 % de las
 positivas en la partición aleatoria a la misma tasa de predicción positiva que el modelo
-composicional, una ventaja de +0,040 sobre él (Figura 4.x, panel a). Esa ventaja **no** se reduce
+composicional, una ventaja de +0,040 sobre él (Figura 4.5, panel a). Esa ventaja **no** se reduce
 al exigir extrapolación: baja a +0,005 al reservar un elemento A y a −0,019 al reservar un elemento
 B, pero sube a +0,054 al reservar una familia del elemento B y a +0,065 al reservar un clúster
 químico.
@@ -193,7 +193,7 @@ descriptivos y ninguna métrica depende de ellos.
 ### 4.4.3 Qué usa el modelo composicional
 
 En el modelo final de cada semilla —Gradient Boosting en las diez— dos grupos reúnen el 38 % del
-valor SHAP absoluto medio (Figura 4.5, Tabla 4.4):
+valor SHAP absoluto medio (Figura 4.6, Tabla 4.4):
 
 - el indicador de t y μ no definidos (20 %), que marca las composiciones sin asignación con
   balance de carga (287 U y ninguna P);
@@ -239,13 +239,13 @@ cruzada).
 
 La TPR sola no ordena modelos: τ recupera todas las positivas en que está definido, pero marcando
 el 39 % de las no etiquetadas, y el azar llega a 0,88 marcando el 89 %. A igual P(ŷ = 1)
-(Figura 4.6a), el PU `pre_dft` tiene la TPR más alta hasta P(ŷ = 1) = 0,30; a 0,20 recupera
+(Figura 4.7a), el PU `pre_dft` tiene la TPR más alta hasta P(ŷ = 1) = 0,30; a 0,20 recupera
 0,673 de las positivas, frente a 0,482 del modelo de E_hull, 0,465 de τ, 0,470 de la simetría y
 0,223 del azar. A la P(ŷ = 1) de τ, la comparación preregistrada da Δ = −0,013 [−0,039; 0,000]
 sobre 31 P: los dos modelos están casi saturados y la diferencia cae dentro de δ₂. Es coherente
 con la no inferioridad, pero no es una prueba de H2.
 
-Los fallos se concentran en dos elementos (Figura 4.6b). Ningún modelo composicional recupera
+Los fallos se concentran en dos elementos (Figura 4.7b). Ningún modelo composicional recupera
 las dos perovskitas con Bi en el sitio B (Bi⁵⁺ o valencia mixta, sin análogos en el train pool);
 τ no está definido para ellas y solo las líneas base de E_hull las marcan. De las cuatro con Ge,
 el PU recupera de media el 55 % y τ, todas. Los demás elementos se recuperan por completo, aunque
@@ -267,3 +267,13 @@ principal (SmGaO₃ pasa del puesto 11 al 149) y suben las de B 4d/5d (CaWO₃ d
 candidatas están entre las 50 primeras en ambos esquemas y superan el umbral en las diez semillas,
 entre ellas EuCoO₃, GdCoO₃, PrTiO₃, SrRhO₃, CeFeO₃, CaHfO₃, BaHfO₃ y CaWO₃. Un ranking de "las
 mejores candidatas" sin su intervalo de rango sobreinterpreta el modelo.
+
+<!--
+Figuras y tablas del capítulo (versiones *_es de paper/figures y paper/tables), por orden de
+primera cita (fijado el 2026-12-10):
+Figura 4.1 fig_tpr_by_scheme · 4.2 fig_h1_h2_confirmatory · 4.3 fig_sensitivity_h1 ·
+4.4 fig_tpr_at_fixed_ppr · 4.5 fig_h3_graph · 4.6 fig_shap_groups · 4.7 fig_holdout ·
+Tabla 4.1 tab_nadeau_bengio · 4.2 tab_formability · 4.3 tab_prior · 4.4 tab_shap_features.
+Las tablas en Markdown del texto son tablas de resumen sin número.
+Capítulo 6: Figura 6.1 fig_pareto_pourbaix.
+-->

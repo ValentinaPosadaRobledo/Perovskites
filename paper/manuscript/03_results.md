@@ -74,10 +74,10 @@ because `cluster` folds range from 5 to 373 compositions.
 ## 3.3 Structure, graph models and provenance (H3)
 
 With the MP perovskite structures (criterion A), the graph model recovers 0.935 of the positives
-under `random` at the composition model's P(ŷ = 1), an advantage of +0.040 over it (Fig. 6a). The
+under `random` at the composition model's P(ŷ = 1), an advantage of +0.040 over it (Fig. 5a). The
 advantage does **not** shrink when extrapolating: it falls to +0.005 under `loeo_A` and −0.019
 under `loeo_B`, but rises to +0.054 under `family` and +0.065 under `cluster`. The confirmatory
-contrast is accordingly not met in any scheme (Fig. 6b): D = +0.035 [−0.009, +0.087] under
+contrast is accordingly not met in any scheme (Fig. 5b): D = +0.035 [−0.009, +0.087] under
 `loeo_A` (Holm p = 0.35), +0.059 [+0.008, +0.119] under `loeo_B` (p = 0.10), −0.014
 [−0.100, +0.070] under `family` (p = 0.73) and −0.025 [−0.073, +0.030] under `cluster` (p = 0.70).
 **H3 does not hold in any of the four schemes.**
@@ -125,7 +125,7 @@ descriptive and none of our metrics depend on them.
 ## 3.6 What does the composition model use?
 
 For the final model of each seed — gradient boosting was selected in all ten — two groups carry
-38 % of the mean absolute SHAP value (Fig. 5, Table 4): the indicator that t and μ are undefined
+38 % of the mean absolute SHAP value (Fig. 6, Table 4): the indicator that t and μ are undefined
 (20 %), which marks compositions without a charge-balanced assignment (287 U, no P), and the
 Goldschmidt tolerance factor t (18 %; mean SHAP +0.61 log-odds on P and −0.49 on U). With the
 "compound possible" ionic feature (7 %), about 27 % of the importance encodes charge balance,
@@ -177,10 +177,10 @@ highest-ranked are NdZrO₃, CdZrO₃, NaMoO₃, KNpO₃, EuMoO₃ and PbMoO₃.
 released with the data as a list of candidates, not as predictions validated by the test set.
 
 <!--
-Figuras y tablas citadas (paper/figures, paper/tables; versiones _es para la tesis):
+Figuras y tablas (paper/figures, paper/tables; versiones _es para la tesis), numeradas por orden de
+primera cita (fijado el 2026-12-10):
 Fig. 1 fig_tpr_by_scheme · Fig. 2 fig_h1_h2_confirmatory · Fig. 3 fig_sensitivity_h1 ·
-Fig. 4 fig_tpr_at_fixed_ppr (y fig_h2_delta_tau como complemento) · Fig. 5 fig_shap_groups ·
-Fig. 6 fig_h3_graph · Fig. 7 fig_holdout ·
+Fig. 4 fig_tpr_at_fixed_ppr · Fig. 5 fig_h3_graph · Fig. 6 fig_shap_groups · Fig. 7 fig_holdout ·
+Fig. S1 fig_h2_delta_tau (complemento de la Fig. 4, material suplementario) ·
 Tabla 1 tab_nadeau_bengio · Tabla 2 tab_formability · Tabla 3 tab_prior · Tabla 4 tab_shap_features.
-Numeración provisional: se fija al montar el manuscrito.
 -->
