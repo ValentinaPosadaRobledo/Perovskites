@@ -1,9 +1,10 @@
-# Preregistro — versión para el depósito en OSF (F4.0)
+# Preregistro — versión congelada (F4.0)
 
-> **Estado:** versión para depositar en OSF (F4.0), preparada el 2026-12-07. Se congela en el
-> momento del depósito, **antes** de abrir el conjunto de prueba reservado (F4.1); el DOI del
-> registro se anota aquí sin cambiar nada más. Toda desviación posterior se declara
-> explícitamente en el artículo.
+> **Estado:** versión congelada el 2026-12-10 con la etiqueta git anotada `preregistro-v1`,
+> publicada en GitHub (repositorio ValentinaPosadaRobledo/Perovskites), **antes** de abrir el
+> conjunto de prueba reservado (F4.1). No se depositó en OSF (§12). Preparada el 2026-12-07,
+> con el visto bueno del director. Toda desviación posterior se declara explícitamente en el
+> artículo.
 >
 > **Fijado el 2026-11-13, antes de descargar ningún dato:** δ₁, δ₂, el punto de operación,
 > las reglas de decisión de H1–H3 y los parámetros del bootstrap (secciones 7–9).
@@ -15,7 +16,7 @@
 etiquetado (PU learning) para predecir la sintetizabilidad de perovskitas óxido ABO₃ con
 control de fuga de información.
 
-**Autores:** Valentina Posada Robledo, María Paula Rodas Villada y Delany Ramírez del Río (director) · **Primer borrador:** 2026-11-13 · **Versión para el depósito:** 2026-12-07 · **DOI (OSF):** *(se anota tras el depósito)*
+**Autores:** Valentina Posada Robledo, María Paula Rodas Villada y Delany Ramírez del Río (director) · **Primer borrador:** 2026-11-13 · **Versión congelada:** 2026-12-10 (etiqueta git `preregistro-v1`; sin depósito en OSF, §12)
 
 ---
 
@@ -82,7 +83,7 @@ por grupo.
 - **SHA-256:** `8eb201620f3851b1e007afb22a1152f584ce344928752d663e65dfc381937e15`
   (coincide con `data/splits/HASHES.json`; creado desde el commit `22a471a`).
 - **Acceso:** una sola evaluación (F4.1) mediante `load_holdout()` con `HOLDOUT_UNLOCK=1`,
-  después de depositar este preregistro.
+  después de congelar este preregistro (etiqueta git `preregistro-v1`).
 
 ### 5.1 Protocolo de la evaluación única (F4.1) *(fijado el 2026-12-07, antes de abrir el conjunto; decisión de los autores; ver §12)*
 
@@ -514,10 +515,11 @@ decisiones de los autores)*:
 | Fecha | Desviación | Motivo | Efecto esperado |
 |---|---|---|---|
 | 2026-11-14 | **20 bolsas** en el bagging PU en lugar de las 50 propuestas (§6) | Coste: con 4 núcleos en paralelo, 50 bolsas eran ~27 h para las 10 semillas. Decisión por coste, antes de analizar resultados del modelo PU | Ninguno detectable: control 20 frente a 50 en 100 folds externos, ΔTPR +0,001 (`pre_dft`) y +0,018 (`post_dft`), Spearman 0,995–0,996 cuando se elige el mismo candidato |
-| *(fecha del depósito)* | **El preregistro se congela y deposita después de ver los resultados de validación cruzada**: F3.2–F3.6 y las decisiones de H1–H3 en validación cruzada (F4.2; H1 se sostiene en 2 de 4 esquemas, H2 en 1 de 4 y H3 en 0 de 4), no antes de entrenar | El plan solo exigía congelarlo antes de abrir el conjunto de prueba reservado (F4.1); el depósito en OSF se dejó para el final de F4.2 | Las reglas confirmatorias (§7–9) están fechadas en el historial de git antes de descargar los datos (commit `d5c4862`, 2026-11-13 14:57 UTC; datos a las 19:21) y no cambiaron después. Lo que el depósito garantiza es el protocolo del conjunto reservado (§5 y §5.1), que sigue sin abrir |
+| 2026-12-10 | **El preregistro se congela después de ver los resultados de validación cruzada**: F3.2–F3.6 y las decisiones de H1–H3 en validación cruzada (F4.2; H1 se sostiene en 2 de 4 esquemas, H2 en 1 de 4 y H3 en 0 de 4), no antes de entrenar | El plan solo exigía congelarlo antes de abrir el conjunto de prueba reservado (F4.1); el congelado se dejó para el final de F4.2 | Las reglas confirmatorias (§7–9) están fechadas en el historial de git antes de descargar los datos (commit `d5c4862`, 2026-11-13 14:57 UTC; datos a las 19:21) y no cambiaron después. Lo que el congelado garantiza es el protocolo del conjunto reservado (§5 y §5.1), que sigue sin abrir |
 | 2026-11-19 | **Se añade S3** (§10b): control exploratorio de H3 con prototipos cúbicos ideales para todas las composiciones | Con la entrada de menor E_hull, la procedencia (experimental inclinada frente a prototipo cúbico) separa casi por completo P de U; S3 permite separar estructura de procedencia | Ninguno sobre las decisiones confirmatorias: H3 se decide con el criterio A, como estaba previsto. Duplica el cómputo del modelo de grafos. Decidido antes de entrenar ningún grafo sobre `train_pool` |
 | 2026-11-20 | **Modelo de grafos sin la transferencia de Gu** (desde cero), sin bucle interno y con 20 bolsas PU en vez de sus 100 modelos | Sus pesos base vienen de datos de MP (información de DFT en una comparación con `pre_dft`); el bucle interno no hace falta para comparar a igual P(ŷ=1); 20 bolsas, como el PU composicional | El grafo puede rendir menos que en su artículo; se reproduce su arquitectura, no su preentrenamiento. Decidido antes de entrenar |
 | 2026-11-20 | **Pares y métrica de las comparaciones secundarias de Nadeau–Bengio** (§9) fijados después de ver F3.3 | §9 nombraba el test y los esquemas, pero no los pares ni la métrica | Ninguno sobre H1–H3: son comparaciones no confirmatorias. Se fijaron antes de calcularlas, con las líneas base de §6 salvo el umbral fijo de E_hull (ordena casi igual que el modelo de solo E_hull: Spearman 0,997), el clasificador trivial y las variantes de sensibilidad |
 | 2026-12-07 | **No aplica:** F3.5 se completó (A y S3 con 10 semillas en GPU, `results/f3_5_gu/h3/`); H3 se decidió con el criterio A como estaba previsto | — | Ninguno |
 | 2026-12-07 | **Protocolo de la evaluación en el conjunto reservado (§5.1)** precisado después de ver la validación cruzada y antes de abrirlo | §5 solo fijaba el acceso único, no los modelos, las métricas ni el tipo de inferencia | Se declara descriptivo (sin decidir de nuevo H1–H3). Las cifras de validación cruzada que cita la expectativa son las de F3.3 |
 | 2026-12-10 | **Exposición accidental de dos filas del conjunto reservado**: al buscar la lista de elementos B reservados para F5.4, un comando de consola (`head -3 data/splits/*.csv`) mostró la cabecera y las dos primeras filas de `holdout_frozen.csv` fuera de `load_holdout()`: AcMnO3 y AcPdO3, ambas no etiquetadas (label 0) | Error de operación (asistente de IA), detectado y declarado en el momento; la lista de B reservados se toma desde entonces solo del texto de §5 | Ninguno sobre F4.1: no se vio ninguna positiva ni puntuación, y los modelos finales y sus umbrales ya estaban escritos y en git (paso 1, corrida `20261208T010009Z_123e5c7928d0`). El archivo y su SHA-256 no cambian |
+| 2026-12-10 | **No se deposita en OSF.** El preregistro se congela con la etiqueta git anotada `preregistro-v1`, sobre el commit que contiene esta fila y el PDF generado de él (`docs/osf/`), publicada en GitHub antes de abrir el conjunto reservado | Decisión de los autores, con el visto bueno del director: el depósito en OSF no se pudo completar y se prefirió no retrasar el cierre de la investigación | La prueba de anterioridad es más débil que un registro en OSF: descansa en el historial de git y en la fecha de publicación de la etiqueta en GitHub, no en un tercero independiente. Las reglas confirmatorias (§7–9) siguen fechadas en git el 2026-11-13 y el conjunto reservado sigue sin abrir |
