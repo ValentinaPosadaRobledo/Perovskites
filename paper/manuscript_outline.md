@@ -50,7 +50,7 @@ Cada figura y tabla se genera con un script de `paper/scripts/` a partir de `res
 - Protocolo de semillas (`SeedSequence`), CV anidada y punto de operación. — F0.3, F3.3
 - Métricas PU (TPR, P(ŷ=1|U), curvas TPR–P(ŷ=1), Lee–Liu solo para ordenar). — F3.3
 - Tests estadísticos: Nadeau–Bengio, bootstrap jerárquico, no inferioridad, Holm. — F4.2
-- Preregistro (OSF) y reevaluación del modelo de grafos. — F0.4, F4.0, F3.5
+- Preregistro (congelado en git, etiqueta `preregistro-v1`; sin OSF) y reevaluación del modelo de grafos. — F0.4, F4.0, F3.5
 
 ## 4. Resultados
 > **Estado (2026-11-15):** resultados de validación cruzada sobre `train_pool`, 10 semillas,
@@ -130,6 +130,6 @@ Cada figura y tabla se genera con un script de `paper/scripts/` a partir de `res
 - **Alimentan:** F4.1–F4.4.
 
 ## 6. Disponibilidad de datos y código; declaración de uso de IA
-- Zenodo (código + datos derivados redistribuibles, DOI); restricciones de licencia de ICSD.
+- Código y datos derivados en el repositorio de GitHub (sin Zenodo: decisión de la autora, 2026-12-10); restricciones de licencia de ICSD.
 - Declaración de uso de Claude Code según la política de la revista (la IA no es autora).
 - **Alimentan:** F6.3.

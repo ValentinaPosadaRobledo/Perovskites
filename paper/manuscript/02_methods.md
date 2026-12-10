@@ -189,6 +189,19 @@ and reserved B elements; polyanions reported apart) are true negatives for the n
 question of perovskite *formability*. We report the false-positive rate of each model on them
 and the ROC-AUC between known perovskites and these negatives.
 
+**External validation.** The frozen test set is evaluated once and descriptively; H1–H3 are
+not re-decided on it, since with 33 positives the 95 % interval of a TPR near 0.8 is about ±0.14.
+Before unlocking it, the final model of each seed was fitted on the whole train pool with the
+same inner loop (configuration and threshold at nominal recall 0.90), and the thresholds,
+selected configurations and model hashes were committed. The test compositions were then
+scored with those models and thresholds, unchanged. We report the micro-aggregated TPR and
+P(ŷ = 1 | U) (mean and SD over seeds), 95 % intervals from a hierarchical bootstrap over the
+eight reserved B elements (stratified by family; B = 10,000), the TPR per B element, TPR–P(ŷ = 1)
+curves for all models, and the PU-versus-τ difference at τ's P(ŷ = 1). The `post_dft` model and
+the DFT-based baselines are applied only to test compositions with an MP perovskite entry; the
+graph model is not evaluated on this set. The preregistered expectation, not a decision rule,
+was a TPR comparable to the cross-validated `loeo_B` (0.847) and `family` (0.689) values.
+
 **Sensitivity analyses.** Fourteen preregistered analyses, ten of them as separate runs with
 all seeds and compared with the main analysis paired by composition: without high-pressure or
 metastable phases; without ambiguous oxidation states; r2SCAN instead of GGA/GGA+U (descriptive,
@@ -256,7 +269,17 @@ Holm correction.
   bags changed the TPR by +0.001 on 100 outer folds).
 - The preregistration is frozen after the cross-validation results and before opening the
   holdout; the confirmatory rules (Sections 2.6–2.7) are dated in the version history before
-  data download and did not change.
+  data download and did not change. The protocol of the external evaluation (Section 2.7) was
+  specified on 7 December 2026, after the cross-validation results and before unlocking the
+  test set.
+- The preregistration was planned for deposit on OSF. It was instead frozen as a git
+  tag and public GitHub release (`preregistro-v1`, 10 December 2026, 01:57 UTC) of the project
+  repository, before the test set was unlocked; the frozen text and its PDF are archived with
+  the code (see Data availability).
+- On 10 December 2026, before the external evaluation, a file-inspection command printed the
+  header and two rows of the frozen test-set file (two unlabelled compositions with B = Mn and
+  Pd). The final models, thresholds and hashes had already been committed and were not changed;
+  the exposure is recorded in the preregistration's deviation log.
 - Exploratory control S3 for H3 and the graph-model protocol (from scratch, no inner loop, 20
   bags) were added before training any graph model on the train pool.
 - Pairs and metric of the Nadeau–Bengio comparisons were specified after seeing F3.3 and before

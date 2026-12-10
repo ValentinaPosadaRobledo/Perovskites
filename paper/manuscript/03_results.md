@@ -2,14 +2,17 @@
 Borrador del artículo (F6.2): sección de Resultados, en inglés. Cada cifra sale de results/:
 f3_3_pu/summary.csv, f4_2_stats/{informe.md,h1.csv,h2_*.csv,nadeau_bengio.csv},
 f3_6_sensibilidad/informe.md, f3_4_formability/summary.csv, f3_2_prior/summary.csv,
-f2_4_baselines/summary.csv, f4_3_shap/<corrida>/summary_*.csv. Figuras y tablas: paper/.
-Los resultados son de validación cruzada sobre el train pool; el holdout (F4.1) sigue cerrado.
+f2_4_baselines/summary.csv, f4_3_shap/<corrida>/summary_*.csv y, para §3.7,
+f4_1_holdout/<corrida>/{summary,curve,tpr_by_element,vs_tau}.csv (corrida única del 2026-12-10).
+Figuras y tablas: paper/.
 -->
 
 # 3 Results
 
-All results in this section are cross-validated on the train pool (924 compositions, 193 P)
-with ten seeds. The frozen external test set has not been opened.
+Sections 3.1–3.6 are cross-validated on the train pool (924 compositions, 193 P) with ten
+seeds; the confirmatory decisions on H1–H3 are taken there. Section 3.7 reports the single,
+descriptive evaluation on the frozen external test set, run once after the preregistration was
+frozen.
 
 ## 3.1 How much does a random split overestimate performance? (H1)
 
@@ -137,11 +140,47 @@ and +0.033 under `cluster`, partly *in-sample*. On the 41 positives outside τ's
 the gain persists (+0.056 and +0.049) at unchanged P(ŷ = 1 | U): τ carries chemical information
 that MAGPIE, t and μ do not capture when extrapolating to new families.
 
+## 3.7 External validation on held-out B elements
+
+The frozen test set (126 compositions, 33 P and 93 U, with B ∈ {Mn, Mo, Pd, Zr, Np, Th, Bi, Ge})
+was scored once with the final models of each seed, the thresholds fixed in the inner loop and no
+refitting. Following the preregistration, this evaluation is descriptive: it does not re-decide
+H1–H3. Intervals are from a hierarchical bootstrap over B elements.
+
+At the preregistered operating point, the composition-only PU model recovers 0.885 ± 0.019 of
+the held-out positives (95 % CI [0.826, 0.946]) at P(ŷ = 1 | U) = 0.201; the hull-informed model
+recovers 0.897 at 0.127. The preregistered expectation was a TPR comparable to the
+cross-validated `family` (0.689) and `loeo_B` (0.847) values. The interval overlaps that range,
+but the point estimate lies above it. Two factors explain much of the gap. Half of the held-out
+positives are manganites (16 of 33), all recovered, a family whose A-site analogues are well
+represented in the train pool. The threshold is also somewhat more permissive on this set
+(P(ŷ = 1 | U) = 0.201, against 0.150–0.171 in cross-validation).
+
+As in cross-validation, TPR alone does not rank models: τ < 4.18 recovers all 31 positives on
+which it is defined, but at P(ŷ = 1 | U) = 0.394, and random scoring reaches 0.882 by flagging
+89 % of the unlabelled. At equal P(ŷ = 1) (Fig. 7a), the PU model has the highest TPR up to
+P(ŷ = 1) = 0.30: at 0.20 it recovers 0.673 of the positives, against 0.482 for the
+energy-above-hull model, 0.465 for τ, 0.470 for the symmetry-only model and 0.223 for random
+scoring. At τ's own positive rate, the preregistered comparison gives Δ = −0.013 [−0.039, 0.000]
+on 31 positives, within δ₂. Both models are nearly saturated at that rate; the result is
+consistent with non-inferiority but is not a test of H2, which was decided in cross-validation.
+
+The failures are concentrated in two B elements (Fig. 7b). Neither of the two Bi-site
+perovskites — Bi⁵⁺ or mixed-valence compounds without an analogue in the train pool — is recovered
+by any composition-based model, and τ is undefined for them; only the hull-based baselines flag
+them. Of the four Ge-site perovskites, the PU model recovers 0.55 on average and τ all four. All
+other elements (Mn, Zr, Mo, Np, Pd, Th) are fully recovered, although four of them have a single
+positive.
+
+Of the 93 held-out unlabelled compositions, 14 exceed the threshold in all ten seeds; the
+highest-ranked are NdZrO₃, CdZrO₃, NaMoO₃, KNpO₃, EuMoO₃ and PbMoO₃. The full ranking is
+released with the data as a list of candidates, not as predictions validated by the test set.
+
 <!--
 Figuras y tablas citadas (paper/figures, paper/tables; versiones _es para la tesis):
 Fig. 1 fig_tpr_by_scheme · Fig. 2 fig_h1_h2_confirmatory · Fig. 3 fig_sensitivity_h1 ·
 Fig. 4 fig_tpr_at_fixed_ppr (y fig_h2_delta_tau como complemento) · Fig. 5 fig_shap_groups ·
-Fig. 6 fig_h3_graph ·
+Fig. 6 fig_h3_graph · Fig. 7 fig_holdout ·
 Tabla 1 tab_nadeau_bengio · Tabla 2 tab_formability · Tabla 3 tab_prior · Tabla 4 tab_shap_features.
 Numeración provisional: se fija al montar el manuscrito.
 -->
