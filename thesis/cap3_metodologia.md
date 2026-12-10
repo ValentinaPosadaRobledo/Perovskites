@@ -106,6 +106,16 @@ entrenamiento lo mencione.
 Todo el entrenamiento, el ajuste y la validación cruzada usan el resto: el **train pool de 924
 composiciones (193 P, 731 U)**.
 
+**Evaluación única.** Antes de desbloquear el conjunto, el modelo final de cada semilla se ajustó
+con todo el train pool y el mismo bucle interno (configuración y umbral a recall nominal 0,90), y
+los umbrales, las configuraciones elegidas y los hashes de los modelos se registraron en git.
+Después se puntuaron las composiciones reservadas con esos modelos y umbrales, sin cambios, una
+sola vez. La evaluación es descriptiva (no vuelve a decidir H1–H3): TPR micro-agregada y
+P(ŷ = 1 | U), con intervalos de bootstrap jerárquico por elemento B; TPR por elemento; curvas
+TPR–P(ŷ = 1) de todos los modelos; y diferencia frente a τ a la P(ŷ = 1) de τ. La expectativa
+preregistrada, que no es una regla de decisión, era una TPR comparable a la de validación cruzada
+por elemento B (0,847) y por familia (0,689).
+
 ## 3.4 Variables
 
 ### 3.4.1 Variable respuesta
@@ -335,5 +345,10 @@ Capítulo 7.
 - **Desviaciones del preregistro** (Anexo A): 20 bolsas en lugar de 50, por coste; el preregistro
   se congela después de la validación cruzada y antes de abrir el conjunto de prueba; el control S3
   y el protocolo del modelo de grafos se añadieron antes de entrenar ningún grafo; los pares y la
-  métrica de Nadeau–Bengio se fijaron antes de calcularlos; y SHAP *path-dependent* en lugar de
-  intervencional, porque este no es aditivo con *gradient boosting*.
+  métrica de Nadeau–Bengio se fijaron antes de calcularlos; SHAP *path-dependent* en lugar de
+  intervencional, porque este no es aditivo con *gradient boosting*; el protocolo de la
+  evaluación externa (§5.1 del preregistro) se precisó el 2026-12-07, antes de abrir el conjunto;
+  el preregistro no se depositó en OSF, sino que se congeló como etiqueta de git y versión
+  pública de GitHub (`preregistro-v1`, 2026-12-10) antes de abrir el conjunto reservado; y ese
+  mismo día, antes de la evaluación, una orden de inspección mostró por error dos filas del
+  archivo reservado (dos U), sin efecto sobre los modelos, que ya estaban registrados.
